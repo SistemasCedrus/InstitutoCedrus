@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reglamento General Institucional — Instituto Cedrus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde:        #2D5016;
+    --verde-medio:  #4A7C28;
+    --verde-claro:  #7DAC39;
+    --verde-suave:  #EBF2E0;
+    --crema:        #F8F4EC;
+    --crema-oscuro: #EDE8DC;
+    --negro:        #1A1A14;
+    --gris:         #6B6B5E;
+    --gris-claro:   #C5C3B8;
+    --blanco:       #FDFCF8;
+  }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--blanco); color:var(--negro); overflow-x:hidden; }
+
+  /* ── NAV ── */
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 48px; height:72px; background:rgba(253,252,248,.93); backdrop-filter:blur(12px); border-bottom:1px solid rgba(45,80,22,.12); transition:box-shadow .3s; }
+  nav.scrolled { box-shadow:0 2px 24px rgba(45,80,22,.10); }
+  .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .nav-logo-mark { width:36px; height:36px; background:var(--verde); border-radius:8px; display:flex; align-items:center; justify-content:center; }
+  .nav-logo-mark svg { width:20px; height:20px; fill:var(--blanco); }
+  .nav-logo-text { font-family:'Playfair Display',serif; font-size:17px; font-weight:700; color:var(--verde); }
+  .nav-links { display:flex; align-items:center; gap:24px; list-style:none; }
+  .nav-links a { text-decoration:none; color:var(--gris); font-size:14px; transition:color .2s; }
+  .nav-links a:hover,.nav-links a.active { color:var(--verde); }
+  .nav-links a.active { font-weight:500; }
+  .nav-cta { background:var(--verde); color:var(--blanco)!important; padding:10px 22px; border-radius:100px; font-weight:500!important; transition:background .2s!important; }
+  .nav-cta:hover { background:var(--verde-medio)!important; }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb { position:fixed; top:72px; left:0; right:0; z-index:99; padding:10px 80px; background:var(--verde-suave); border-bottom:1px solid rgba(45,80,22,.10); display:flex; align-items:center; gap:8px; font-size:12px; color:var(--gris); }
+  .breadcrumb a { color:var(--verde-medio); text-decoration:none; }
+  .breadcrumb a:hover { text-decoration:underline; }
+  .breadcrumb-sep { color:var(--gris-claro); }
+  .breadcrumb-current { color:var(--negro); font-weight:500; }
+
+  /* ── HERO ── */
+  .hero { padding:148px 80px 80px; background:var(--negro); position:relative; overflow:hidden; }
+  .hero-bg { position:absolute; inset:0; pointer-events:none; background: radial-gradient(circle at 80% 40%, rgba(45,80,22,.25) 0%, transparent 55%), radial-gradient(circle at 15% 70%, rgba(125,172,57,.10) 0%, transparent 40%); }
+  .level-strip { position:absolute; top:108px; left:0; right:0; height:3px; background:linear-gradient(90deg, transparent, var(--verde-claro), var(--verde), var(--verde-claro), transparent); z-index:3; }
+  .hero-inner { position:relative; z-index:2; max-width:760px; }
+  .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(125,172,57,.15); color:var(--verde-claro); font-size:12px; font-weight:500; padding:7px 16px; border-radius:100px; margin-bottom:28px; letter-spacing:.05em; text-transform:uppercase; border:1px solid rgba(125,172,57,.25); animation:fadeUp .5s ease both; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(36px,4vw,56px); font-weight:700; line-height:1.12; color:var(--blanco); margin-bottom:20px; animation:fadeUp .5s .1s ease both; }
+  .hero h1 em { font-style:italic; color:var(--verde-claro); }
+  .hero-sub { font-size:16px; color:rgba(253,252,248,.6); line-height:1.75; max-width:560px; font-weight:300; animation:fadeUp .5s .2s ease both; margin-bottom:40px; }
+  .hero-meta { display:flex; gap:32px; padding-top:32px; border-top:1px solid rgba(255,255,255,.08); animation:fadeUp .5s .3s ease both; flex-wrap:wrap; }
+  .hero-meta-item { display:flex; align-items:center; gap:8px; font-size:13px; color:rgba(253,252,248,.45); }
+  .hero-meta-dot { width:6px; height:6px; border-radius:50%; background:var(--verde-claro); flex-shrink:0; }
+
+  /* ── ÍNDICE ── */
+  .indice { padding:72px 80px; background:var(--crema); border-bottom:1px solid var(--crema-oscuro); }
+  .indice-inner { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+  .indice h2 { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--negro); margin-bottom:24px; }
+  .indice-cols { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .indice-list { list-style:none; display:flex; flex-direction:column; gap:4px; }
+  .indice-list li a { display:flex; align-items:center; gap:10px; padding:10px 14px; border-radius:10px; text-decoration:none; color:var(--gris); font-size:14px; transition:all .2s; border:1.5px solid transparent; }
+  .indice-list li a:hover { background:var(--blanco); border-color:var(--crema-oscuro); color:var(--verde); }
+  .indice-list li a span { width:24px; height:24px; border-radius:6px; background:var(--verde-suave); color:var(--verde); font-size:11px; font-weight:500; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .indice-note { background:var(--blanco); border-radius:16px; padding:24px; border:1.5px solid var(--crema-oscuro); }
+  .indice-note-title { font-size:14px; font-weight:500; color:var(--negro); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .indice-note p { font-size:13px; color:var(--gris); line-height:1.7; margin-bottom:10px; }
+  .indice-note p:last-child { margin-bottom:0; }
+
+  /* ── SECTIONS ── */
+  .reglamento-body { max-width:860px; margin:0 auto; padding:80px 80px; }
+  .reg-section { margin-bottom:64px; scroll-margin-top:140px; }
+  .reg-section-eyebrow { font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--verde-claro); margin-bottom:10px; }
+  .reg-section h2 { font-family:'Playfair Display',serif; font-size:clamp(22px,2.5vw,30px); font-weight:700; color:var(--negro); line-height:1.2; margin-bottom:20px; padding-bottom:16px; border-bottom:2px solid var(--crema-oscuro); }
+  .reg-section h2 em { font-style:italic; color:var(--verde-medio); }
+  .reg-section h3 { font-size:16px; font-weight:500; color:var(--negro); margin:28px 0 12px; }
+  .reg-section p { font-size:15px; color:var(--gris); line-height:1.85; margin-bottom:16px; font-weight:300; }
+  .reg-section p:last-child { margin-bottom:0; }
+
+  /* lista reglamento */
+  .reg-list { list-style:none; display:flex; flex-direction:column; gap:10px; margin:16px 0 20px; }
+  .reg-list li { display:flex; align-items:flex-start; gap:12px; font-size:14px; color:var(--gris); line-height:1.7; padding:12px 16px; background:var(--crema); border-radius:10px; border-left:3px solid var(--verde-claro); font-weight:300; }
+  .reg-list li::before { content:'→'; color:var(--verde-claro); flex-shrink:0; font-weight:500; }
+
+  /* highlight box */
+  .reg-highlight { background:var(--verde-suave); border-radius:16px; padding:24px 28px; margin:24px 0; border:1.5px solid rgba(45,80,22,.15); }
+  .reg-highlight-title { font-size:14px; font-weight:500; color:var(--verde); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .reg-highlight p { font-size:14px; color:var(--gris); line-height:1.75; margin:0; font-weight:300; }
+
+  /* artículo numerado */
+  .reg-art { display:flex; gap:16px; margin-bottom:16px; padding:16px 20px; border:1.5px solid var(--crema-oscuro); border-radius:12px; background:var(--blanco); transition:border-color .2s; }
+  .reg-art:hover { border-color:var(--verde-claro); }
+  .reg-art-num { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:var(--verde-claro); flex-shrink:0; width:32px; line-height:1.2; }
+  .reg-art-body { flex:1; }
+  .reg-art-title { font-size:14px; font-weight:500; color:var(--negro); margin-bottom:5px; }
+  .reg-art-desc { font-size:13px; color:var(--gris); line-height:1.65; font-weight:300; }
+
+  /* separador */
+  .reg-divider { height:1px; background:var(--crema-oscuro); margin:48px 0; }
+
+  .horario-table { width:100%; border-collapse:collapse; margin:12px 0; font-size:13px; }
+  .horario-table th { background:var(--verde); color:white; padding:10px 16px; text-align:left; font-weight:500; font-size:12px; }
+  .horario-table td { padding:12px 16px; border-bottom:1px solid var(--crema-oscuro); color:var(--gris); }
+  .horario-table tr:nth-child(even) td { background:var(--crema); }
+  .badge-s { display:inline-block; font-size:10px; font-weight:500; padding:2px 8px; border-radius:100px; white-space:nowrap; }
+  .b-i { background:#FEF3C7; color:#92400E; }
+  .b-r { background:#FEE2E2; color:#991B1B; }
+  .b-su { background:#FDE8D8; color:#C4521A; }
+  .b-ex { background:#1A1A14; color:white; }
+  .reg-table { width:100%; border-collapse:collapse; margin:16px 0 20px; font-size:12px; }
+  .reg-table th { background:var(--verde); color:white; padding:10px 14px; text-align:left; font-weight:500; font-size:11px; letter-spacing:.04em; }
+  .reg-table td { padding:10px 14px; border-bottom:1px solid var(--crema-oscuro); color:var(--gris); vertical-align:top; line-height:1.6; }
+  .reg-table tr:nth-child(even) td { background:var(--crema); }
+  /* ── CTA FINAL ── */
+  .cta-final { background:var(--verde); padding:72px 80px; }
+  .cta-final-inner { display:flex; justify-content:space-between; align-items:center; gap:40px; flex-wrap:wrap; }
+  .cta-final h2 { font-family:'Playfair Display',serif; font-size:clamp(24px,2.5vw,34px); font-weight:700; color:var(--blanco); line-height:1.2; max-width:480px; }
+  .cta-final h2 em { font-style:italic; color:var(--verde-claro); }
+  .cta-final p { font-size:15px; color:rgba(253,252,248,.65); margin-top:10px; max-width:480px; font-weight:300; }
+  .btn-primary { background:var(--blanco); color:var(--verde); padding:14px 28px; border-radius:100px; font-size:15px; font-weight:500; text-decoration:none; border:none; cursor:pointer; transition:all .2s; display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
+  .btn-primary:hover { background:var(--verde-suave); transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.2); }
+
+  /* ── FOOTER ── */
+  footer { background:var(--negro); padding:56px 80px 36px; color:rgba(253,252,248,.6); }
+  .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:40px; }
+  .footer-brand-name { font-family:'Playfair Display',serif; font-size:19px; font-weight:700; color:var(--blanco); margin-bottom:10px; }
+  .footer-brand-desc { font-size:13px; line-height:1.7; max-width:260px; font-weight:300; }
+  .footer-col-title { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.08em; color:var(--blanco); margin-bottom:14px; }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .footer-links a { color:rgba(253,252,248,.5); font-size:13px; text-decoration:none; transition:color .2s; }
+  .footer-links a:hover { color:var(--verde-claro); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding-top:20px; display:flex; align-items:center; justify-content:space-between; font-size:12px; flex-wrap:wrap; gap:10px; }
+  .footer-bottom a { color:rgba(253,252,248,.35); text-decoration:none; transition:color .2s; }
+  .footer-bottom a:hover { color:var(--verde-claro); }
+
+  /* ── WA ── */
+  .wa-float { position:fixed; bottom:28px; right:28px; z-index:200; width:56px; height:56px; background:#25D366; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(37,211,102,.4); text-decoration:none; transition:all .2s; }
+  .wa-float:hover { transform:scale(1.08); }
+  .wa-float svg { width:26px; height:26px; fill:white; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+  @media (max-width:900px) {
+    nav,.breadcrumb { padding-left:24px; padding-right:24px; }
+    .nav-links { display:none; }
+    .breadcrumb { padding-left:24px; }
+    .hero { padding:148px 24px 60px; }
+    .indice { padding:48px 24px; }
+    .indice-inner { grid-template-columns:1fr; }
+    .reglamento-body { padding:48px 24px; }
+    .cta-final { padding:56px 24px; }
+    .cta-final-inner { flex-direction:column; align-items:flex-start; }
+    footer { padding:48px 24px 32px; }
+    .footer-top { grid-template-columns:1fr 1fr; gap:28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="cedrus-home_rd.html" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.5 1.3 4.7 3.3 6L8 22h8l-1.3-8C16.7 12.7 18 10.5 18 8c0-3.5-2.5-6-6-6zm0 2c2.2 0 4 1.8 4 4 0 1.8-1 3.4-2.5 4.3l-.5.3.4 1.4H10.6l.4-1.4-.5-.3C9 11.4 8 9.8 8 8c0-2.2 1.8-4 4-4z"/></svg>
+    </div>
+    <span class="nav-logo-text">Instituto Cedrus</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="cedrus-home_rd.html">Inicio</a></li>
+    <li><a href="cedrus-maternal.html">Maternal</a></li>
+    <li><a href="cedrus-preescolar.html">Preescolar</a></li>
+    <li><a href="cedrus-primaria.html">Primaria</a></li>
+    <li><a href="cedrus-secundaria.html">Secundaria</a></li>
+    <li><a href="cedrus-bachillerato.html">Bachillerato</a></li>
+    <li><a href="cedrus-home_rd.html#contacto" class="nav-cta">Solicitar información</a></li>
+  </ul>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="cedrus-home_rd.html">Instituto Cedrus</a>
+  <span class="breadcrumb-sep">›</span>
+  <span class="breadcrumb-current">Reglamento General Institucional</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="level-strip"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">📋 Normatividad institucional</div>
+    <h1>Reglamento <em>General</em><br>Institucional</h1>
+    <p class="hero-sub">Normas, derechos y obligaciones que rigen la convivencia de toda la Comunidad Educativa del Instituto Cedrus. Conocerlo es responsabilidad de alumnos, padres de familia y personal.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><div class="hero-meta-dot"></div>Aplicable a todos los niveles</div>
+      <div class="hero-meta-item"><div class="hero-meta-dot"></div>Instituto Cedrus, A.C.</div>
+      <div class="hero-meta-item"><div class="hero-meta-dot"></div>Pachuca, Hidalgo</div>
+    </div>
+  </div>
+</section>
+
+<!-- ÍNDICE -->
+<section class="indice">
+  <div class="indice-inner">
+    <div>
+      <h2>Contenido del reglamento</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <ul class="indice-list">
+          <li><a href="#quienes-somos"><span>1</span>¿Quiénes somos?</a></li>
+          <li><a href="#disposiciones"><span>2</span>Disposiciones generales</a></li>
+          <li><a href="#autoridad"><span>3</span>Autoridad institucional</a></li>
+          <li><a href="#alumnos"><span>4</span>Referente a los alumnos</a></li>
+          <li><a href="#admision"><span>5</span>Admisión</a></li>
+          <li><a href="#colegiaturas"><span>6</span>Colegiaturas y pagos</a></li>
+          <li><a href="#obligaciones-alumno"><span>7</span>Obligaciones del alumno</a></li>
+          <li><a href="#padres"><span>8</span>Disposiciones para padres</a></li>
+          <li><a href="#horarios"><span>9</span>Horarios y asistencia</a></li>
+          <li><a href="#uniforme"><span>10</span>Uniforme</a></li>
+          <li><a href="#conducta"><span>11</span>Conducta</a></li>
+          <li><a href="#sanciones"><span>12</span>Disciplina y sanciones</a></li>
+          <li><a href="#academico"><span>13</span>Aspectos académicos</a></li>
+        </ul>
+        <ul class="indice-list">
+          <li><a href="#tareas"><span>14</span>Tareas e investigaciones</a></li>
+          <li><a href="#calificaciones"><span>15</span>Reporte de calificaciones</a></li>
+          <li><a href="#escolta"><span>16</span>Cuadro de honor y escolta</a></li>
+          <li><a href="#deportivas"><span>17</span>Escuelas deportivas</a></li>
+          <li><a href="#artisticas"><span>18</span>Clases artísticas y deportivas</a></li>
+          <li><a href="#distancia"><span>19</span>Educación a distancia</a></li>
+          <li><a href="#seguros"><span>20</span>Seguros</a></li>
+          <li><a href="#claustro"><span>21</span>Claustro docente</a></li>
+          <li><a href="#laboratorio"><span>22</span>Laboratorio</a></li>
+          <li><a href="#lockers"><span>23</span>Lockers</a></li>
+          <li><a href="#ipads"><span>24</span>iPads</a></li>
+          <li><a href="#vialidad"><span>25</span>Vialidad</a></li>
+          <li><a href="#reformas"><span>26</span>Reformas</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="indice-note">
+      <div class="indice-note-title">📌 Nota importante</div>
+      <p>Todos los miembros de la Comunidad Educativa — padres de familia, alumnos y personal — tienen la obligación de conocer, cumplir y hacer cumplir las disposiciones de este reglamento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CUERPO DEL REGLAMENTO -->
+<div class="reglamento-body">
+
+  <div class="reg-section" id="quienes-somos">
+    <div class="reg-section-eyebrow">Sección 1</div>
+    <h2>¿Quiénes <em>somos</em>?</h2>
+    <h3>Filosofía Institucional</h3>
+    <p>El Instituto Cedrus, A.C., basa su modalidad educativa en una filosofía inspirada en la necesidad de la mejora educativa permanente e incluyente. Ofrecemos educación integral que atiende a todos los alumnos en las líneas de desarrollo académico, cultural, artístico y deportivo.</p>
+    <ul class="reg-list">
+      <li>Una educación armónica e integral dirigida al desarrollo de habilidades, conocimientos, actitudes y a la formación de valores y virtudes humanas.</li>
+      <li>Una educación personalizada que ayude a descubrir y desarrollar los talentos individuales, promoviendo la formación del carácter por medio del respeto y la responsabilidad.</li>
+      <li>El alumno como sujeto del proceso educativo, responsable y protagonista activo de su propia formación.</li>
+      <li>Los Padres de Familia como responsables en primer término de la educación de sus hijos.</li>
+    </ul>
+    <h3>Tres pilares moduladores</h3>
+    <div class="reg-art"><div class="reg-art-lbl">🔬</div><div class="reg-art-body"><div class="reg-art-title">Innovación</div><div class="reg-art-desc">Para facilitar la difusión y la creación del conocimiento entre los factores sociales, involucrando gobierno, empresa e instituciones educativas.</div></div></div>
+    <div class="reg-art"><div class="reg-art-lbl">🌐</div><div class="reg-art-body"><div class="reg-art-title">Modernidad</div><div class="reg-art-desc">Siendo abiertos a la aceptación, adaptación y renovación del cambio, para ser constructores de una nueva y mejor realidad para nuestros alumnos.</div></div></div>
+    <div class="reg-art"><div class="reg-art-lbl">⭐</div><div class="reg-art-body"><div class="reg-art-title">Trascendencia</div><div class="reg-art-desc">Para ir siempre más allá de nuestros propios límites y así alcanzar el éxito esperado en nuestros egresados.</div></div></div>
+    <h3>Misión</h3>
+    <p>Formar alumnos que, desde una etapa inicial hasta la preuniversitaria, enfrenten las necesidades, intereses y exigencias de la sociedad y la vida misma desde una perspectiva de profesionalismo y compromiso humanista.</p>
+    <h3>Visión</h3>
+    <p>Ser una institución educativa de Excelencia Académica en enseñanza inicial, básica y media superior, acreditada y reconocida por la sociedad por su Formación Integral. Posicionarnos como la Institución de liderazgo humanista con espíritu científico y emprendedor, respetuosos siempre del medio ambiente y la ciudadanía dentro de un Estado de Derecho.</p>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="disposiciones">
+    <div class="reg-section-eyebrow">Sección 2</div>
+    <h2>Disposiciones <em>generales</em></h2>
+    <div class="reg-highlight"><div class="reg-highlight-title">Principio fundamental</div><p>Todos los miembros de la Comunidad Estudiantil tienen derecho a ser tratados con respeto en todo momento, sin importar su credo, raza y nacionalidad.</p></div>
+    <ul class="reg-list">
+      <li>Constituye un deber de todos los miembros conocer, cumplir y hacer cumplir las disposiciones de este reglamento y las políticas disciplinarias de cada nivel.</li>
+      <li>El Instituto utiliza correo institucional y/o medios de comunicación internos para informar a los Padres de Familia. Es responsabilidad de los padres revisarlos.</li>
+      <li>El Instituto emitirá como identificación la Credencial Cedrus para docentes, alumnos y Padres de Familia.</li>
+      <li>Queda estrictamente prohibido fotocopiar, escanear credenciales o prestarlas a terceros.</li>
+      <li>El ingreso de personas ajenas requiere identificación oficial, registro con vigilancia y autorización expresa de la Dirección de nivel.</li>
+      <li>La información del expediente de los alumnos se maneja con confidencialidad bajo lineamientos del IFAI.</li>
+      <li>Los alumnos y Padres de Familia de Maternal, Preescolar y Primaria deberán firmar al inicio del ciclo los criterios académicos y de evaluación.</li>
+    </ul>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="autoridad">
+    <div class="reg-section-eyebrow">Sección 3</div>
+    <h2>Autoridad <em>institucional</em></h2>
+    <p>La autoridad institucional está depositada para su ejercicio en:</p>
+    <ul class="reg-list">
+      <li>Presidente del Consejo de Administración</li>
+      <li>Director General</li>
+      <li>Director de Nivel Académico</li>
+      <li>Director de Área Administrativa</li>
+      <li>Coordinador de Área</li>
+    </ul>
+    <h3>Consejo Académico</h3>
+    <p>Órgano de consulta necesario para los asuntos académicos. Sesionará ordinariamente de acuerdo con el calendario de reuniones aprobado por el mismo. Lo integran:</p>
+    <ul class="reg-list">
+      <li>Presidente — preside la Junta y tiene voto de calidad</li>
+      <li>Director General — en ausencia del Presidente fungirá como tal con voto de calidad</li>
+      <li>Directores de Nivel: Maternal, Preescolar, Primaria, Secundaria y Bachillerato</li>
+      <li>Coordinadores de: Idiomas, Deportes, Artes, Sistemas y Tecnología</li>
+      <li>Jefe de Departamento: Gerencia Comercial y Vinculación</li>
+    </ul>
+    <h3>Consejo de Administración</h3>
+    <p>Se integra por: Presidencia, Administración General Corporativa, Dirección General y Dirección de Administración y Finanzas del Instituto.</p>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="alumnos">
+    <div class="reg-section-eyebrow">Sección 4</div>
+    <h2>Referente a los <em>alumnos</em></h2>
+    <p>Se reconocerá como alumno a todo aquel que haya realizado y concluido en tiempo y forma el proceso de inscripción ante las instancias correspondientes, así como haya sido dado de alta en la plataforma de la Secretaría de Educación Pública del Estado. Deberá acreditarse con la credencial que emite el Instituto.</p>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="admision">
+    <div class="reg-section-eyebrow">Sección 5</div>
+    <h2><em>Admisión</em></h2>
+    <h3>Nuevo ingreso</h3>
+    <ul class="reg-list">
+      <li>Acreditar el examen general de conocimientos para los niveles de Primaria, Secundaria y Bachillerato.</li>
+      <li>Acreditar estudios completos del grado o ciclo inmediato anterior a través de documentación oficial.</li>
+      <li>Realizar el pago de la cuota de inscripción y entregar el comprobante de manera digital.</li>
+      <li>Pagar credenciales, materiales de robótica (Primaria: $500 pago único), materiales por nivel y exámenes psicométricos (Bachillerato).</li>
+      <li>Entregar el formato de inscripción vía electrónica y la documentación correspondiente al nivel.</li>
+      <li>El Padre o Tutor de alumnos de nuevo ingreso deberá firmar este Reglamento Escolar.</li>
+    </ul>
+    <h3>Reinscripción</h3>
+    <ul class="reg-list">
+      <li>Acreditación en todas las materias del ciclo inmediato anterior.</li>
+      <li>Cumplir con el periodo establecido por las autoridades estatales.</li>
+      <li>Llenado de ficha de reinscripción y firma del Reglamento por parte del Padre de Familia.</li>
+      <li>Estar al corriente en el pago de colegiaturas y realizar el pago de reinscripción correspondiente.</li>
+      <li>Mantener datos personales actualizados en Control Escolar.</li>
+      <li>En Bachillerato: no adeudar más de tres materias y observar buena conducta.</li>
+    </ul>
+    <div class="reg-highlight"><div class="reg-highlight-title">Condición de reinscripción</div><p>Si el alumno presenta problemas académicos, de conducta o incumple algún requisito, su solicitud estará condicionada a la aprobación del Comité de Ética y el Consejo Académico. El Instituto se reserva el derecho de admisión.</p></div>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="colegiaturas">
+    <div class="reg-section-eyebrow">Sección 6</div>
+    <h2>Colegiaturas y <em>pagos</em></h2>
+    <h3>La colegiatura base incluye</h3>
+    <ul class="reg-list">
+      <li>Instrucción académica</li>
+      <li>Seguro escolar contra accidentes escolares</li>
+      <li>Seguro de orfandad en caso de fallecimiento del padre o tutor responsable de los pagos</li>
+      <li>Acceso diario al comedor (contratado previamente por el Padre de Familia)</li>
+      <li>Uso de locker personal (excepto Maternal y Preescolar)</li>
+      <li>Uso de áreas deportivas, siempre autorizado por su instructor</li>
+      <li>Cajón de estacionamiento para alumnos de Bachillerato con vehículo (sujeto a normativa de vialidad)</li>
+    </ul>
+    <h3>Políticas de pago</h3>
+    <ul class="reg-list">
+      <li>La colegiatura deberá cubrirse a más tardar el día 10 de cada mes. El pago posterior ocasionará recargos sin excepción.</li>
+      <li>De no contar con el registro de pago, el alumno no podrá ingresar al Instituto hasta liquidar el adeudo.</li>
+      <li>La acumulación de tres colegiaturas vencidas sin convenio de reestructura causará baja automática.</li>
+      <li>Las ausencias por cualquier motivo no causan disminución en el monto de las colegiaturas.</li>
+      <li>El alumno que cause baja del Instituto no tendrá derecho a devolución de ningún pago.</li>
+      <li>En Bachillerato es indispensable estar al corriente en pagos para tener derecho a presentar exámenes.</li>
+      <li>Los servicios se contratan por mes completo. En caso de baja iniciado el mes, deberá pagarse la colegiatura total.</li>
+    </ul>
+    <h3>Descuentos</h3>
+    <ul class="reg-list">
+      <li>Pago anticipado: 7% de descuento al cubrir el ciclo completo, o 3% por medio ciclo, pagando antes de la segunda semana del ciclo.</li>
+      <li>Hermanos: 10% de descuento a partir del segundo hermano. El primero paga completo, de ahí se descuenta el 10% del 10%.</li>
+      <li>Bajo ninguna circunstancia se otorgarán dos becas y/o descuentos a un mismo alumno.</li>
+    </ul>
+    <h3>Pagos extraordinarios</h3>
+    <ul class="reg-list">
+      <li>Los costos por reparación de desperfectos causados con dolo deberán cubrirse de inmediato, de lo contrario no habrá derecho a reinscripción ni entrega de documentos.</li>
+      <li>Los documentos solicitados (constancias, cartas de buena conducta, historiales) deberán cubrirse en Finanzas con al menos un día de anticipación.</li>
+    </ul>
+    <div class="reg-highlight"><div class="reg-highlight-title">Cancelación de inscripción</div><p>La cancelación deberá ser 60 días naturales antes del inicio del siguiente ciclo para recibir el 100% del pago. Después del primer día de clases, el Instituto no devolverá importe alguno, de conformidad con lo estipulado por PROFECO. Para factura, enviar constancia de situación fiscal actualizada a contabilidad@cedrus.edu.mx.</p></div>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="obligaciones-alumno">
+    <div class="reg-section-eyebrow">Sección 7</div>
+    <h2>Disposiciones generales para el <em>alumno</em></h2>
+    <ul class="reg-list">
+      <li>Conducirse siempre de forma respetuosa, digna y honesta.</li>
+      <li>Respetar la libertad de conciencia, convicciones religiosas y morales, así como la dignidad e intimidad de todos los miembros de la Comunidad.</li>
+      <li>Asistir puntualmente a todas las actividades del Instituto.</li>
+      <li>Portar diariamente el uniforme completo, limpio y en buen estado.</li>
+      <li>Cuidar y utilizar correctamente los bienes, muebles e instalaciones del Instituto.</li>
+      <li>Preparar al inicio del día y durante los primeros 5 minutos de cada cambio de clase los útiles necesarios. Una vez iniciadas las clases no será posible acudir a los casilleros.</li>
+      <li>Participar en todas las actividades académicas, culturales y deportivas. Dicha intervención contará como parte de la calificación.</li>
+      <li>Evitar portar objetos de valor; el extravío o deterioro será bajo su responsabilidad absoluta.</li>
+      <li>Pedir autorización del profesor para salir del salón de clase.</li>
+    </ul>
+    <h3>Políticas de uso del correo electrónico institucional</h3>
+    <ul class="reg-list">
+      <li>Todo alumno matriculado puede solicitar una cuenta. Se mantendrá mientras dure la vinculación con el Instituto.</li>
+      <li>Formato: inicial del primer nombre + primer apellido. Ejemplo: fhernandez@cedrus.mx</li>
+      <li>El uso es exclusivo para asuntos académicos dentro del Instituto Cedrus.</li>
+      <li>Queda prohibido enviar cadenas o abrir correos de orígenes desconocidos (pueden contener virus).</li>
+      <li>No se permite usar la cuenta para acoso, difamación, calumnia o cualquier forma de actividad hostil.</li>
+      <li>No se deberá distribuir software sin licencia, música, imágenes o claves ilegales.</li>
+      <li>El usuario podrá consultar su correo en: http://correo.cedrus.edu.mx</li>
+    </ul>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="padres">
+    <div class="reg-section-eyebrow">Sección 8</div>
+    <h2>Disposiciones para <em>Padres de Familia</em></h2>
+    <p>Debido a que los alumnos son menores de edad, el compromiso de cumplimiento recae en el tutor legal o en quien ejerza la patria potestad. Los Padres de Familia o tutores se comprometen a:</p>
+    <ul class="reg-list">
+      <li>Conocer, cumplir y hacer cumplir por parte de sus hijos el reglamento en todos sus apartados.</li>
+      <li>Leer, revisar y atender todos los comunicados y avisos que el Instituto envíe.</li>
+      <li>Proporcionar a sus hijos los libros, útiles y materiales necesarios para sus actividades.</li>
+      <li>Revisar diariamente en casa la mochila y pertenencias de sus hijos, asegurándose de que no porten objetos o sustancias prohibidas.</li>
+      <li>Atender el desarrollo académico y emocional de sus hijos y proveer tutorías o refuerzos cuando sea necesario.</li>
+      <li>Presentar diagnóstico y seguimiento de especialistas si el alumno presenta condiciones físicas, neurológicas o psicológicas especiales.</li>
+      <li>Asistir y colaborar en las actividades, conferencias, asambleas y juntas que el Instituto convoque.</li>
+      <li>Participar de manera activa en las acciones de prevención de violencia escolar, bienestar emocional y salud.</li>
+      <li>Acudir puntualmente a las citas requeridas por la Dirección en la fecha solicitada.</li>
+      <li>Proporcionar los nombres de las personas autorizadas para recoger a sus hijos, y que éstas se tomen la fotografía correspondiente.</li>
+      <li>Informar por escrito cualquier padecimiento y/o alergias del alumno.</li>
+      <li>Mantener siempre una línea de respeto hacia todos los miembros de la comunidad educativa, dentro y fuera de las instalaciones, incluyendo redes sociales.</li>
+      <li>Registrarse en los medios electrónicos correspondientes a cada nivel para estar informados de eventos, circulares, calendario, boletas y procesos administrativos.</li>
+      <li>Solicitar citas con los profesores previo aviso a la dirección, para aclaraciones sobre el desempeño académico.</li>
+      <li>En caso de restricción legal para alguno de los padres, notificar y entregar el documento oficial que lo avale.</li>
+      <li>No ingresar a los salones de clase sin autorización expresa de la Dirección de nivel.</li>
+    </ul>
+    <div class="reg-highlight"><div class="reg-highlight-title">Medicamentos</div><p>Bajo ninguna circunstancia el personal de la escuela tiene la facultad de suministrar medicamentos a alumnos. El Padre de Familia deberá presentar la receta médica y acudir personalmente a suministrar la dosis indicada.</p></div>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="horarios">
+    <div class="reg-section-eyebrow">Sección 9</div>
+    <h2>Horarios, entrada y <em>salida</em></h2>
+    <table class="horario-table">
+      <tr><th>Nivel</th><th>Horario</th></tr>
+      <tr><td>Maternal</td><td>8:30 a 15:00 hrs. (tolerancia hasta las 9:00 hrs.)</td></tr>
+      <tr><td>Preescolar</td><td>8:30 a 15:00 hrs.</td></tr>
+      <tr><td>Primaria</td><td>8:00 a 16:00 hrs.</td></tr>
+      <tr><td>Secundaria</td><td>7:00 a 16:00 hrs.</td></tr>
+      <tr><td>Bachillerato</td><td>7:00 a 16:00 hrs. (de acuerdo a carga horaria)</td></tr>
+    </table>
+    <p>El Instituto no cuenta con vigilancia especial antes o después de los horarios establecidos. Los días de asueto y vacaciones son los marcados en el calendario oficial de la SEP.</p>
+    <h3>Asistencia</h3>
+    <ul class="reg-list">
+      <li>Cumplir como mínimo con el porcentaje de asistencias durante todo el ciclo escolar que marca la Dirección de Nivel.</li>
+      <li>Faltar a clases implica ponerse al corriente por cuenta propia en un periodo no mayor a una semana.</li>
+      <li>Todas las ausencias deberán justificarse por escrito firmada por los padres. La justificación no nulifica la falta.</li>
+      <li>Las ausencias en días de exámenes por enfermedad implican que la Dirección Académica solicite los documentos que considere pertinentes.</li>
+      <li>En caso de vacaciones programadas, dar aviso a la Dirección con 15 días de anticipación, evitando el período de exámenes.</li>
+      <li>En caso de enfermedad, el alumno podrá presentarse solo hasta su total recuperación con notificación escrita del médico.</li>
+    </ul>
+    <h3>Salida</h3>
+    <ul class="reg-list">
+      <li>El Padre de Familia se compromete a que se cumpla la jornada escolar completa, evitando solicitar salidas anticipadas.</li>
+      <li>El Padre de Familia que recoja a sus hijos deberá presentar la credencial oficial vigente del Instituto.</li>
+      <li>Para salida con persona distinta a las registradas, dar aviso a la Dirección y presentar copia de identificación oficial.</li>
+      <li>Los Padres que permitan salir solos a sus hijos deberán firmar el formato proporcionado al inicio del ciclo escolar.</li>
+    </ul>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="uniforme">
+    <div class="reg-section-eyebrow">Sección 10</div>
+    <h2><em>Uniforme</em></h2>
+    <div class="reg-highlight"><div class="reg-highlight-title">Uso obligatorio</div><p>El uso del uniforme es obligatorio para todos los niveles, excepto para Bachillerato (apegados a sus políticas). Deberá portarse completo, limpio y siempre en buenas condiciones. Por ningún motivo podrán portarse prendas que no sean del Instituto.</p></div>
+    <ul class="reg-list">
+      <li>Los tenis correspondientes al uniforme deberán ser negros.</li>
+      <li>El uniforme deberá bordarse con nombre completo en lugar visible. Todas las prendas son responsabilidad del alumno.</li>
+      <li>En temporada de frío: guantes y bufandas en color negro, verde, mostaza o la chamarra invernal institucional.</li>
+      <li>Educación Básica — hombres: cabello corto, sin tatuajes a la vista, sin aretes ni collares.</li>
+      <li>Educación Básica — mujeres: sin uñas largas, pintadas o postizas, sin piercings, maquillaje ni accesorios llamativos.</li>
+      <li>Bachillerato: las mujeres pueden usar maquillaje discreto y sin restricción en cuanto a las uñas.</li>
+      <li>El incumplimiento implica llamada de atención; de reincidir, se negará el acceso o se pedirá a los Padres recoger al alumno.</li>
+    </ul>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="conducta">
+    <div class="reg-section-eyebrow">Sección 11</div>
+    <h2><em>Conducta</em></h2>
+    <ul class="reg-list">
+      <li>Los alumnos deben respetar la libertad, dignidad, integridad e intimidad de todos los miembros del Instituto.</li>
+      <li>Constituye un deber la no discriminación de ningún miembro de la Comunidad por razón de nacimiento, raza, sexo o cualquier otra circunstancia personal o social.</li>
+      <li>El alumno deberá dirigirse a los demás de manera respetuosa, evitando expresiones despectivas y palabras altisonantes.</li>
+      <li>Respetar el Lábaro Patrio y observar excelente actitud en cualquier ceremonia protocolaria. En caso de indisciplina en Secundaria y Bachillerato, se verá afectada la calificación en Formación Cívica y Ética.</li>
+      <li>Hacer uso responsable de las instalaciones, mobiliario y equipo en todas las áreas de la institución.</li>
+      <li>En clases virtuales, el alumno deberá mantener las cámaras encendidas.</li>
+      <li>No se permite el uso de celulares en Primaria y Secundaria. El alumno que lo traiga deberá entregarlo al inicio de actividades; se devolverá al final de la jornada al ser recogido por sus padres.</li>
+      <li>Los alumnos de Bachillerato son los únicos autorizados para usar celular dentro del aula, supeditados a la autorización del titular de la materia.</li>
+      <li>Abstenerse de realizar venta de artículos, rifas o actividades de lucro personal en el Instituto.</li>
+    </ul>
+    <h3>Uso del centro de cómputo</h3>
+    <ul class="reg-list">
+      <li>El alumno será responsable del uso, cuidado y manejo de la computadora y mobiliario.</li>
+      <li>De encontrarse algún desperfecto en el mobiliario y/o equipo deberá reportarlo y no intentar corregirlo.</li>
+      <li>Queda restringido el uso de páginas de internet no autorizadas por el Instituto.</li>
+      <li>Queda estrictamente prohibido introducir alimentos, bebidas o cualquier objeto que distraiga durante la clase.</li>
+      <li>No se deberán modificar los programas o configuración de los equipos.</li>
+      <li>En caso de hacer mal uso de los sellos de seguridad de las baterías, se suspenderá la práctica del alumno, repercutiendo en su calificación.</li>
+      <li>Al término de la sesión, salirse adecuadamente del software y apagar el equipo dejando el área en buenas condiciones.</li>
+    </ul>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="sanciones">
+    <div class="reg-section-eyebrow">Sección 12</div>
+    <h2>Disciplina y <em>sanciones</em></h2>
+    <h3>Faltas de puntualidad — hora límite de ingreso</h3>
+    <table class="horario-table">
+      <tr><th>Nivel</th><th>Hora límite</th></tr>
+      <tr><td>Maternal</td><td>9:15 hrs.</td></tr>
+      <tr><td>Preescolar</td><td>8:40 hrs.</td></tr>
+      <tr><td>Primaria</td><td>8:05 hrs.</td></tr>
+      <tr><td>Secundaria</td><td>7:01 hrs.</td></tr>
+      <tr><td>Bachillerato</td><td>7:10 hrs.</td></tr>
+    </table>
+    <p>Después de esta hora el alumno no podrá ingresar y deberá firmar el padre o tutor la responsiva; se contabilizarán las faltas correspondientes. Cuando el retraso sea por causas de fuerza mayor, el padre deberá avisar vía telefónica para que sea considerado excepción.</p>
+    <h3>Escala de sanciones</h3>
+    <ul class="reg-list">
+      <li>Incidencia: llamada de atención para hacer conciencia en el alumno de corregir la falta y no volver a cometerla.</li>
+      <li>Reporte de conducta: al acumular 3 reportes, el alumno se hace acreedor a un día de suspensión.</li>
+      <li>Suspensión: el alumno no podrá asistir al Instituto de 1 a 3 días. Deberá presentar tareas y trabajos generados durante la suspensión; la calificación máxima será la que determine el titular.</li>
+      <li>Baja definitiva: en caso de reincidir en faltas graves, previo análisis del Código de Ética y Consejo disciplinario.</li>
+    </ul>
+    <h3>Tabla de faltas y sanciones</h3>
+    <table class="reg-table">
+      <tr><th>Descripción de la falta</th><th>Sanción</th><th>Consecuencia</th></tr>
+      <tr><td>Salir del Instituto burlando la seguridad</td><td><span class="badge-s b-i">Incidencia</span></td><td>Reporte como falta grave y suspensión. De reincidir, análisis del Comité de Ética para posible expulsión.</td></tr>
+      <tr><td>Uso de celular en niveles no autorizados</td><td><span class="badge-s b-i">Incidencia</span></td><td>Se recogerá por 48 hrs. en Dirección. Se entregará a Padres con reporte. En reincidencia: suspensión de 1 día y dispositivo resguardado una semana.</td></tr>
+      <tr><td>Demostraciones físicas de cariño inapropiadas</td><td><span class="badge-s b-i">Incidencia</span></td><td>Deberán detenerse inmediatamente. De reincidir, cita con los Padres de Familia.</td></tr>
+      <tr><td>Incitar o generar intencionalmente distracción durante la clase</td><td><span class="badge-s b-i">Incidencia</span></td><td>Se canaliza a la Dirección de nivel para la atención correspondiente.</td></tr>
+      <tr><td>Consumir alimentos en clase o masticar chicle</td><td><span class="badge-s b-i">Incidencia</span></td><td>Deberá obedecer de inmediato las indicaciones del titular de la materia.</td></tr>
+      <tr><td>Originar desperfectos en instalaciones o materiales (sin dolo)</td><td><span class="badge-s b-i">Incidencia</span></td><td>El alumno tendrá que cubrir de inmediato el costo de reparación.</td></tr>
+      <tr><td>Plagio o presentar trabajo ajeno como propio; copiar tareas</td><td><span class="badge-s b-i">Incidencia</span></td><td>Se somete a consideración del titular. De reincidir puede ser acreedor a baja definitiva.</td></tr>
+      <tr><td>Copiar en exámenes o usar acordeones</td><td><span class="badge-s b-i">Incidencia</span></td><td>Reporte correspondiente y anulación del examen.</td></tr>
+      <tr><td>Desobediencia reiterada ante indicaciones del profesor</td><td><span class="badge-s b-r">Reporte</span></td><td>Se canaliza al área de Tutoría. Afecta calificación en materias humanísticas (Secundaria y Bachillerato).</td></tr>
+      <tr><td>Originar desperfectos con dolo e intencionalmente</td><td><span class="badge-s b-r">Reporte</span></td><td>Cubrir el costo de reparación de inmediato. No podrá presentarse al Instituto hasta liquidar.</td></tr>
+      <tr><td>Dirigirse al personal en forma descortés, con gritos o lenguaje inadecuado</td><td><span class="badge-s b-r">Reporte</span></td><td>Deberá ofrecer disculpa. Reporte de falta grave con suspensión.</td></tr>
+      <tr><td>Abandonar el salón o actividades académicas sin autorización</td><td><span class="badge-s b-r">Reporte</span></td><td>Deberá pedir disculpa al docente con compromiso de no reincidir; de lo contrario suspensión de un día.</td></tr>
+      <tr><td>Burlas, menosprecio o comentarios ofensivos contra compañeros o personal (personal o redes sociales)</td><td><span class="badge-s b-r">Reporte</span></td><td>Se canaliza con tutor escolar. Acreedor a suspensión.</td></tr>
+      <tr><td>Acoso o hostigamiento dentro o fuera del Instituto o por redes sociales</td><td><span class="badge-s b-r">Reporte medio a grave</span></td><td>Análisis por Comité de Ética. Desde suspensión hasta baja definitiva y posible pérdida de carta de buena conducta.</td></tr>
+      <tr><td>Usurpación de identidad</td><td><span class="badge-s b-r">Reporte grave</span></td><td>Análisis por Comité de Ética. Suspensión según gravedad.</td></tr>
+      <tr><td>Soborno</td><td><span class="badge-s b-su">Suspensión</span></td><td>Análisis por Comité de Ética. De ser comprobado, suspensión.</td></tr>
+      <tr><td>Desobediencia persistente sin cumplir indicación del profesor</td><td><span class="badge-s b-su">Suspensión</span></td><td>Se citará a los Padres de Familia para trabajar en conjunto en la línea del respeto a la autoridad.</td></tr>
+      <tr><td>Apropiarse indebidamente de objetos ajenos</td><td><span class="badge-s b-su">Suspensión</span></td><td>Deberá devolver o reponer los objetos. Suspensión o expulsión según el Comité de Ética.</td></tr>
+      <tr><td>Agresiones físicas o verbales a compañeros o personal, o incitar a los implicados</td><td><span class="badge-s b-su">Suspensión</span></td><td>Remitido al Comité de Ética. Desde pérdida de carta de buena conducta hasta baja definitiva.</td></tr>
+      <tr><td>Uso inadecuado de credencial institucional</td><td><span class="badge-s b-su">Suspensión</span></td><td>Suspensión y restricción del uso de la credencial.</td></tr>
+      <tr><td>Introducir, portar o fumar cigarrillos o vapers</td><td><span class="badge-s b-su">Suspensión</span></td><td>Los cigarros se entregarán al Padre de Familia. De reincidir: baja definitiva.</td></tr>
+      <tr><td>Introducir objetos que impliquen riesgo no solicitados para actividades académicas</td><td><span class="badge-s b-su">Suspensión</span></td><td>Material se entrega al Padre de Familia. De reincidir: baja definitiva.</td></tr>
+      <tr><td>Apostar o participar en juegos de azar</td><td><span class="badge-s b-su">Suspensión</span></td><td>Material se entrega al Padre de Familia. De reincidir: baja definitiva.</td></tr>
+      <tr><td>Introducir, consumir o estar bajo influencia de alcohol o sustancias prohibidas</td><td><span class="badge-s b-ex">Expulsión</span></td><td>Baja definitiva según análisis del Consejo de Ética y autoridades correspondientes.</td></tr>
+      <tr><td>Sustracción o falsificación de documentos académicos o modificación de información restringida</td><td><span class="badge-s b-ex">Expulsión</span></td><td>Falta grave. Canalización al Comité de Ética. Baja definitiva.</td></tr>
+      <tr><td>Falsificar firmas, documentos o datos</td><td><span class="badge-s b-ex">Expulsión</span></td><td>Falta grave. Canalización al Comité de Ética. Baja definitiva.</td></tr>
+      <tr><td>Portar armas de fuego, blancas, objetos punzocortantes o explosivos</td><td><span class="badge-s b-ex">Expulsión</span></td><td>Baja definitiva con aviso a las autoridades correspondientes.</td></tr>
+    </table>
+    <p>El Padre de Familia o tutor es responsable legal del mal uso del celular de su hijo. Los Padres tienen la obligación de asistir al Instituto a firmar cualquier tipo de reporte o seguimiento derivado de alguna falta.</p>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="academico">
+    <div class="reg-section-eyebrow">Sección 13</div>
+    <h2>Aspectos <em>académicos</em></h2>
+    <ul class="reg-list">
+      <li>Las evaluaciones académicas se realizarán por materia de manera continua mensual, de acuerdo al calendario entregado al inicio del curso.</li>
+      <li>En Educación Básica la calificación mínima aprobatoria es de 6 (seis) y en Bachillerato es 7 (siete).</li>
+      <li>En caso de ausentarse injustificadamente a la evaluación, ésta no podrá reponerse, perdiendo el porcentaje correspondiente.</li>
+      <li>Los criterios de evaluación (conocimientos, habilidades y actitudes) serán comunicados el primer día de clases o en la junta inicial.</li>
+    </ul>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="tareas">
+    <div class="reg-section-eyebrow">Sección 14</div>
+    <h2>Tareas e <em>investigaciones</em></h2>
+    <p>Las tareas e investigaciones se realizarán en el Instituto dentro del horario escolar (a excepción de refuerzos e investigación para proyectos). En caso de suspensión por indicaciones de la SEP o contingencia, los docentes podrán solicitar trabajos vía plataforma educativa.</p>
+    <p>En Secundaria y Bachillerato la realización y seguimiento de tareas es responsabilidad de los alumnos, con asesorías extraacadémicas disponibles para fortalecer el aprendizaje (con costo adicional).</p>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="calificaciones">
+    <div class="reg-section-eyebrow">Sección 15</div>
+    <h2>Reporte de <em>calificaciones</em></h2>
+    <ul class="reg-list">
+      <li>Las fechas de entrega de boletas se llevarán a cabo de acuerdo al calendario que marca la SEP.</li>
+      <li>Las boletas se enviarán vía correo electrónico a todos los niveles. En Maternal, Preescolar y Primaria también se hace entrega física.</li>
+      <li>El Padre de Familia que requiera aclaración sobre calificaciones deberá solicitar cita en un lapso no mayor a siete días posteriores a la entrega de boletas.</li>
+    </ul>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="escolta">
+    <div class="reg-section-eyebrow">Sección 16</div>
+    <h2>Cuadro de honor y <em>escolta</em></h2>
+    <p>Las escoltas se integrarán por los alumnos de cada nivel que presenten el más alto promedio académico y una conducta ejemplar. Se otorgará Diploma de terminación de estudios o certificado a los alumnos que hayan concluido y aprobado todas las materias curriculares del plan de estudios.</p>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="deportivas">
+    <div class="reg-section-eyebrow">Sección 17</div>
+    <h2>Escuelas <em>deportivas</em></h2>
+    <p>El Instituto Cedrus trabaja formalmente con las Escuelas Deportivas por medio de un Convenio de colaboración renovable al término de un año. Las disciplinas disponibles son: Fútbol soccer, Gimnasia rítmica y acrobática, Natación, Basquetbol y Voleibol.</p>
+    <ul class="reg-list">
+      <li>Las Escuelas Deportivas son responsables de dar a conocer horarios, cuotas y reglamentos de cada disciplina.</li>
+      <li>Cobrarán cuotas dentro de los primeros 5 días hábiles de cada mes y reportarán a Dirección de Finanzas del Instituto.</li>
+      <li>Serán responsables de contratar personal calificado y de la atención médica durante el entrenamiento.</li>
+      <li>La entrega de los alumnos después del horario escolar es directamente a papás para su traslado a la actividad deportiva.</li>
+    </ul>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="artisticas">
+    <div class="reg-section-eyebrow">Sección 18</div>
+    <h2>Clases artísticas y <em>deportivas curriculares</em></h2>
+    <p>Para todos los niveles, las clases de artes y deportes dentro del mapa curricular son de carácter obligatorio y formarán parte de la calificación.</p>
+    <ul class="reg-list">
+      <li>En Preescolar, Primaria y Secundaria: el Padre de Familia podrá elegir la disciplina artística. No se permitirá cambio una vez iniciado el ciclo escolar.</li>
+      <li>En Preescolar, Primaria y Secundaria: se impartirán dos clases de Activación Física a la semana.</li>
+      <li>En Bachillerato: se ofrecen 2 horas de activación física o artes, a elección del alumno.</li>
+      <li>El alumno deberá cumplir con el 90% de asistencia para poder aprobar la materia en todos los niveles.</li>
+      <li>Alumnos y Padres de Familia se comprometen a cumplir con los materiales y vestuario para galas, presentaciones y proyectos.</li>
+    </ul>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="distancia">
+    <div class="reg-section-eyebrow">Sección 19</div>
+    <h2>Educación a <em>distancia</em></h2>
+    <p>La Educación a Distancia es una modalidad empleada ante casos fortuitos. Las sesiones a distancia tienen el mismo valor curricular que las sesiones presenciales.</p>
+    <h3>Responsabilidades del alumno en clases virtuales</h3>
+    <ul class="reg-list">
+      <li>Mantener un ambiente de respeto y acondicionar un lugar de estudio adecuado (no en cama, piso ni sofá).</li>
+      <li>Asistir a todas las clases del horario virtual. El tiempo de espera es de 5 minutos; después no habrá acceso.</li>
+      <li>En todo momento tener activada la cámara del dispositivo y el nombre correcto visible.</li>
+      <li>Portar el uniforme institucional durante las clases virtuales y cuidar la apariencia en general.</li>
+      <li>Cumplir con todas las tareas, trabajos en equipo y actividades asignadas en tiempo y forma.</li>
+      <li>En caso de falta, notificar vía correo al maestro presentando el justificante correspondiente.</li>
+    </ul>
+    <h3>Responsabilidades del Padre de Familia</h3>
+    <ul class="reg-list">
+      <li>No interferir en las actividades académicas ni interrumpir las clases.</li>
+      <li>Reportar vía correo cualquier queja o duda a la Dirección de Nivel correspondiente.</li>
+    </ul>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="seguros">
+    <div class="reg-section-eyebrow">Sección 20</div>
+    <h2><em>Seguros</em></h2>
+    <h3>Seguro escolar (HDI)</h3>
+    <div class="reg-highlight"><div class="reg-highlight-title">Cobertura del seguro</div><p>Aplica únicamente si el siniestro ocurre dentro de las instalaciones del Instituto Cedrus durante actividades curriculares, o en viaje organizado por la escuela. Cubre hasta $50,000.00 MXN. No es un seguro de vida ni aplica en enfermedades. Aplica solo los días hábiles de los ciclos escolares.</p></div>
+    <ul class="reg-list">
+      <li>El Padre de Familia deberá cubrir el deducible de $100.00 MXN, lo que le dará derecho a la atención inicial.</li>
+      <li>Después de la primera consulta, el Padre de Familia cubre los gastos que se reembolsarán con los recibos correspondientes.</li>
+      <li>Para ejercer el seguro se requiere: credencial vigente del alumno y constancia de accidente escolar sellada y firmada por el Director de nivel.</li>
+      <li>En caso de gravedad y sin localizar al padre, el Instituto tomará medidas emergentes para la atención.</li>
+    </ul>
+    <h3>Seguro de orfandad</h3>
+    <p>El alumno que sufra la pérdida de su padre o tutor del cual depende económicamente será acreedor de una beca del 100% en inscripción y colegiaturas hasta concluir el nivel que esté cursando actualmente.</p>
+    <ul class="reg-list">
+      <li>El beneficiario cubrirá una cuota anual para el Seguro Escolar por Orfandad, comunicada al inicio del ciclo.</li>
+      <li>Se eliminarán las inasistencias de la boleta durante el proceso de duelo.</li>
+      <li>El Instituto regularizará académicamente al alumno con asistencia personalizada.</li>
+      <li>De estar de acuerdo los tutores actuales, se dará seguimiento psicológico por parte del Instituto.</li>
+    </ul>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="claustro">
+    <div class="reg-section-eyebrow">Sección 21</div>
+    <h2>Claustro <em>docente</em></h2>
+    <p>Son miembros del claustro docente aquellas personas que hayan cumplido con los requisitos de ingreso y entregado la documentación que compruebe sus estudios mínimos requeridos.</p>
+    <h3>Obligaciones del personal académico</h3>
+    <ul class="reg-list">
+      <li>Desempeñar su trabajo con propiedad en el horario establecido por la Dirección.</li>
+      <li>Participar en las actividades y eventos institucionales siguiendo las indicaciones proporcionadas.</li>
+      <li>Cumplir con las comisiones institucionales que le sean conferidas.</li>
+      <li>Participar en los cursos de actualización y compromisos docentes para los que sea convocado.</li>
+      <li>Impartir la enseñanza de acuerdo a los planes, programas y calendario vigentes, y evaluar en las fechas y lugares que determine la Dirección.</li>
+      <li>Cumplir con los programas aprobados y difundir con sus alumnos los criterios de evaluación y bibliografía.</li>
+      <li>Motivar a los alumnos a través de actividades de inclusión donde cada alumno desarrolle sus habilidades.</li>
+      <li>Resolver cualquier eventualidad que pueda afectar el tiempo de clase (fallas de internet, luz, etc.).</li>
+      <li>Restringir el uso del celular durante la jornada laboral; únicamente para fines académicos y comunicación con directivos.</li>
+    </ul>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="laboratorio">
+    <div class="reg-section-eyebrow">Sección 22</div>
+    <h2><em>Laboratorio</em></h2>
+    <ul class="reg-list">
+      <li>Es indispensable portar bata y demás materiales de protección que solicite el docente.</li>
+      <li>Los alumnos deben abstenerse de entrar al laboratorio sin la presencia del profesor o responsable del mismo.</li>
+      <li>Es obligatorio el uso de bata blanca para realizar cualquier práctica.</li>
+      <li>Lavar y guardar el material utilizado, dejando el laboratorio en condiciones óptimas para su uso posterior.</li>
+      <li>En caso de uso irresponsable o daño al material o instalaciones, el alumno será sancionado y deberá cubrir el importe de reposición.</li>
+    </ul>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="lockers">
+    <div class="reg-section-eyebrow">Sección 23</div>
+    <h2><em>Lockers</em></h2>
+    <ul class="reg-list">
+      <li>El locker está etiquetado con numeración por el Instituto y asignado de forma exclusiva a cada alumno.</li>
+      <li>Cada locker cuenta con dos llaves: una para el alumno y otra en custodia de la Dirección de Nivel.</li>
+      <li>El locker asignado es personal e intransferible.</li>
+      <li>Por higiene y seguridad está prohibido almacenar alimentos, sustancias u objetos prohibidos, o artículos de otro compañero.</li>
+      <li>Es responsabilidad absoluta del alumno el resguardo de los objetos depositados. No deben almacenarse objetos de valor.</li>
+      <li>Los lockers deberán ser revisados los últimos días de clases antes de retirarse el alumno del Instituto.</li>
+      <li>Si el alumno pierde la llave deberá cubrir un costo de $50.00 MXN para su reposición.</li>
+      <li>El Instituto se reserva el derecho de llevar a cabo revisiones periódicas conforme a las disposiciones de Operación Mochila.</li>
+    </ul>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="ipads">
+    <div class="reg-section-eyebrow">Sección 24</div>
+    <h2><em>iPads</em></h2>
+    <p>Como parte del material didáctico de apoyo, el Instituto facilita de forma temporal un dispositivo iPad:</p>
+    <ul class="reg-list">
+      <li>Primaria: uso exclusivo durante la clase de tecnología, horas curriculares de inglés y español, y momentos extraordinarios como exámenes o evaluaciones internas.</li>
+      <li>Secundaria: el alumno podrá llevárselo a casa durante el ciclo escolar, regresándolo en periodos vacacionales y según indicaciones de las direcciones y el calendario de la SEP.</li>
+    </ul>
+    <h3>Compromisos del Padre o Tutor</h3>
+    <ul class="reg-list">
+      <li>Que el dispositivo cuente con carga completa antes de salir de casa.</li>
+      <li>Revisar a diario el contenido del dispositivo asegurándose de que no tenga material inapropiado.</li>
+      <li>Apoyar con el mantenimiento básico del iPad con productos específicos para dispositivos o pantallas.</li>
+      <li>Supervisar que la carga sea exclusivamente con el cargador proporcionado, cuidando entradas y puertos.</li>
+      <li>No permitir que el alumno se conecte por cable o inalámbricamente a una computadora, ni el acceso de terceros al equipo.</li>
+      <li>Entregar el equipo cuando se notifique por parte de la dirección o coordinación de Tecnología Educativa.</li>
+    </ul>
+    <div class="reg-highlight"><div class="reg-highlight-title">Responsabilidad sobre el dispositivo</div><p>El colegio no se hace responsable del mal uso del dispositivo fuera del horario escolar. En caso de extravío, robo, daño o uso inadecuado, el padre o tutor asume la responsabilidad de la reposición parcial o total del dispositivo, eliminador, cable de cargador o funda.</p></div>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="vialidad">
+    <div class="reg-section-eyebrow">Sección 25</div>
+    <h2>Reglamento de <em>vialidad</em></h2>
+    <ul class="reg-list">
+      <li>El acceso al Instituto será por el Boulevard Luis Donaldo Colosio, en los horarios establecidos para cada nivel.</li>
+      <li>Los Padres de Familia que utilicen automóvil deberán respetar la circulación marcada, los límites de velocidad y el sentido del circuito.</li>
+      <li>El Instituto no se hace responsable por daños a la unidad, ni robo o extravío de objetos dentro del automóvil.</li>
+      <li>El usuario del estacionamiento deberá ocupar únicamente el cajón asignado y respetar espacios para personas con discapacidad, embarazadas y de la tercera edad.</li>
+      <li>Los alumnos de Bachillerato autorizados para salir solos deberán portar sin excepción su credencial vigente.</li>
+      <li>En caso de siniestro o simulacro, quedará restringido el acceso al estacionamiento hasta que termine la emergencia.</li>
+      <li>El Instituto se reserva el derecho de permitir o negar el ingreso de vehículos por infringir las normas del presente reglamento.</li>
+    </ul>
+  </div>
+  <div class="reg-divider"></div>
+
+  <div class="reg-section" id="reformas">
+    <div class="reg-section-eyebrow">Sección 26</div>
+    <h2><em>Reformas</em> y disposiciones transitorias</h2>
+    <p>El presente Reglamento podrá ser reformado por el Consejo Académico y el Comité de Ética para su validez. Deberá contar con el acta de aprobación del Honorable Consejo y ser publicado en los medios oficiales del Instituto.</p>
+    <ul class="reg-list">
+      <li>Cualquier situación no prevista en este Reglamento se sujetará a lo dispuesto por el Honorable Consejo.</li>
+      <li>Cualquier diferencia sobre la interpretación y aplicación será resuelta por el Consejo Académico, el Director General y/o el Presidente del Consejo de Administración.</li>
+      <li>El presente Reglamento entrará en vigor al día siguiente de su publicación.</li>
+      <li>Una vez inscrito el alumno, entra en función el presente reglamento y las políticas disciplinarias del nivel correspondiente.</li>
+    </ul>
+    <p style="font-size:13px; color:var(--gris-claro); margin-top:20px; font-style:italic">Aprobado por el H. Consejo Académico en Sesión Ordinaria con fecha agosto 2025.</p>
+  </div>
+
+</div>
+
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="cta-final-inner">
+    <div>
+      <h2>¿Tienes dudas sobre el <em>reglamento</em>?</h2>
+      <p>Nuestro equipo está disponible para orientarte. Contáctanos directamente o visita las instalaciones.</p>
+    </div>
+    <a href="cedrus-home_rd.html#contacto" class="btn-primary">
+      Contactar al Instituto
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Instituto Cedrus</div>
+      <div class="footer-brand-desc">Innovación, modernidad y trascendencia. Formando líderes con raíces desde Pachuca, Hidalgo.</div>
+      <div style="margin-top:16px;display:flex;gap:10px">
+        <a href="https://www.facebook.com/InstitutoCedrus/" target="_blank" style="width:34px;height:34px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:13px;text-decoration:none" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">f</a>
+        <a href="https://www.instagram.com/instcedrus/" target="_blank" style="width:34px;height:34px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:12px;text-decoration:none" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">ig</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Niveles</div>
+      <ul class="footer-links">
+        <li><a href="cedrus-maternal.html">Maternal</a></li>
+        <li><a href="cedrus-preescolar.html">Preescolar</a></li>
+        <li><a href="cedrus-primaria.html">Primaria</a></li>
+        <li><a href="cedrus-secundaria.html">Secundaria</a></li>
+        <li><a href="cedrus-bachillerato.html">Bachillerato</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Institución</div>
+      <ul class="footer-links">
+        <li><a href="cedrus-home_rd.html">Inicio</a></li>
+        <li><a href="cedrus-home_rd.html#propuesta">Filosofía</a></li>
+        <li><a href="cedrus-home_rd.html#instalaciones">Instalaciones</a></li>
+        <li><a href="#" style="color:var(--verde-claro)!important">Reglamento ←</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contacto</div>
+      <ul class="footer-links">
+        <li><a href="tel:7712732403">771 273 2403</a></li>
+        <li><a href="mailto:vinculacion@cedrus.edu.mx">vinculacion@cedrus.edu.mx</a></li>
+        <li style="color:rgba(253,252,248,.35);font-size:12px;line-height:1.7">Blvd. L.D. Colosio 222,<br>Arboledas de San Javier,<br>Pachuca, Hgo.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Instituto Cedrus, A.C. Todos los derechos reservados.</span>
+    <div style="display:flex;gap:18px">
+      <a href="#">Aviso de privacidad</a>
+      <a href="#" style="color:var(--verde-claro)!important">Reglamento institucional</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp -->
+<a href="https://web.whatsapp.com/send?phone=+527716990502&text=Tengo%20una%20pregunta%20sobre%20el%20reglamento%20de%20Instituto%20Cedrus" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+</script>
+</body>
+</html>

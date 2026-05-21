@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primaria — Instituto Cedrus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Sistema global */
+    --verde:        #2D5016;
+    --verde-medio:  #4A7C28;
+    --verde-claro:  #7DAC39;
+    --verde-suave:  #EBF2E0;
+    --crema:        #F8F4EC;
+    --crema-oscuro: #EDE8DC;
+    --negro:        #1A1A14;
+    --gris:         #6B6B5E;
+    --gris-claro:   #C5C3B8;
+    --blanco:       #FDFCF8;
+    --acento:       #C4521A;
+    /* ── Color de nivel: PRIMARIA = Esmeralda ── */
+    --lv:      #059669; /* esmeralda principal  */
+    --lv-dark: #047857; /* hover / oscuro        */
+    --lv-mid:  #10B981; /* acento medio          */
+    --lv-bg:   #ECFDF5; /* fondo suave           */
+    --lv-bg2:  #D1FAE5; /* fondo más saturado    */
+    --lv-text: #064E3B; /* texto sobre lv-bg     */
+  }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--blanco); color:var(--negro); overflow-x:hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 48px; height:72px;
+    background:rgba(253,252,248,.93); backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(45,80,22,.12); transition:box-shadow .3s;
+  }
+  nav.scrolled { box-shadow:0 2px 24px rgba(45,80,22,.10); }
+  .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .nav-logo-mark { width:36px; height:36px; background:var(--verde); border-radius:8px; display:flex; align-items:center; justify-content:center; }
+  .nav-logo-mark svg { width:20px; height:20px; fill:var(--blanco); }
+  .nav-logo-text { font-family:'Playfair Display',serif; font-size:17px; font-weight:700; color:var(--verde); }
+  .nav-links { display:flex; align-items:center; gap:24px; list-style:none; }
+  .nav-links a { text-decoration:none; color:var(--gris); font-size:14px; transition:color .2s; }
+  .nav-links a:hover,.nav-links a.active { color:var(--verde); }
+  .nav-links a.active { font-weight:500; }
+  .nav-cta { background:var(--verde); color:var(--blanco)!important; padding:10px 22px; border-radius:100px; font-weight:500!important; transition:background .2s!important; }
+  .nav-cta:hover { background:var(--verde-medio)!important; }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    position:fixed; top:72px; left:0; right:0; z-index:99;
+    padding:10px 80px; background:var(--lv-bg);
+    border-bottom:1px solid rgba(5,150,105,.12);
+    display:flex; align-items:center; gap:8px; font-size:12px; color:var(--gris);
+  }
+  .breadcrumb a { color:var(--lv); text-decoration:none; }
+  .breadcrumb a:hover { text-decoration:underline; }
+  .breadcrumb-sep { color:var(--gris-claro); }
+  .breadcrumb-current { color:var(--negro); font-weight:500; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height:100vh; padding-top:108px;
+    display:grid; grid-template-columns:1fr 1fr;
+    background:var(--crema); position:relative; overflow:hidden;
+  }
+  .hero-bg {
+    position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(circle at 68% 38%, rgba(209,250,229,.55) 0%, transparent 45%),
+      radial-gradient(circle at 15% 70%, rgba(125,172,57,.08) 0%, transparent 40%);
+  }
+  /* level badge strip at top */
+  .level-strip {
+    position:absolute; top:108px; left:0; right:0; height:4px;
+    background:linear-gradient(90deg, var(--lv-bg2), var(--lv), var(--lv-mid), var(--lv-bg2));
+    z-index:3;
+  }
+  /* floating dots */
+  .dot { position:absolute; border-radius:50%; pointer-events:none; }
+  .d1 { width:16px; height:16px; background:var(--lv-bg2); top:22%; left:44%; opacity:.55; animation:bob 5s ease-in-out infinite; }
+  .d2 { width:10px; height:10px; background:var(--lv-mid);  top:60%; left:40%; opacity:.3;  animation:bob 7s ease-in-out infinite .5s; }
+  .d3 { width:20px; height:20px; background:var(--lv-bg2);  top:28%; right:5%; opacity:.35; animation:bob 6s ease-in-out infinite 1s; }
+  .d4 { width:8px;  height:8px;  background:var(--verde-claro); top:75%; right:14%; opacity:.4; animation:bob 4.5s ease-in-out infinite .2s; }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-13px)} }
+
+  .hero-left { display:flex; flex-direction:column; justify-content:center; padding:80px 56px 80px 80px; position:relative; z-index:2; }
+  .hero-badge { display:inline-flex; align-items:center; gap:8px; background:var(--lv-bg); color:var(--lv-text); font-size:12px; font-weight:500; padding:7px 16px; border-radius:100px; margin-bottom:28px; width:fit-content; letter-spacing:.05em; text-transform:uppercase; animation:fadeUp .5s ease both; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(38px,4.2vw,58px); font-weight:700; line-height:1.12; color:var(--negro); margin-bottom:20px; animation:fadeUp .5s .1s ease both; }
+  .hero h1 em { font-style:italic; color:var(--lv); }
+  .hero-sub { font-size:16px; color:var(--gris); line-height:1.75; max-width:440px; margin-bottom:28px; font-weight:300; animation:fadeUp .5s .2s ease both; }
+
+  /* grade pills */
+  .grade-pills { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:32px; animation:fadeUp .5s .25s ease both; }
+  .grade-pill { display:flex; align-items:center; gap:6px; padding:8px 16px; border-radius:100px; font-size:12px; font-weight:500; border:1.5px solid rgba(5,150,105,.2); background:var(--lv-bg); color:var(--lv-text); }
+  .grade-dot { width:6px; height:6px; border-radius:50%; background:var(--lv); }
+
+  .hero-actions { display:flex; align-items:center; gap:16px; flex-wrap:wrap; animation:fadeUp .5s .3s ease both; }
+
+  /* ── ASC BADGE en hero ── */
+  .asc-badge { display:inline-flex; align-items:center; gap:10px; background:rgba(5,150,105,.10); border:1px solid rgba(5,150,105,.22); border-radius:12px; padding:12px 18px; margin-bottom:28px; animation:fadeUp .5s .28s ease both; width:fit-content; }
+  .asc-badge-icon { font-size:22px; }
+  .asc-badge-title { font-size:13px; font-weight:500; color:var(--lv); }
+  .asc-badge-sub { font-size:11px; color:var(--gris); margin-top:1px; }
+
+  /* ── SECCIÓN ASC ── */
+  .asc { padding:96px 80px; background:var(--crema); }
+  .asc-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .asc-content h2 { font-family:'Playfair Display',serif; font-size:clamp(26px,2.8vw,38px); font-weight:700; line-height:1.2; margin-bottom:16px; }
+  .asc-content h2 em { font-style:italic; color:var(--lv); }
+  .asc-content p { font-size:15px; color:var(--gris); line-height:1.75; font-weight:300; margin-bottom:24px; }
+  .asc-hl { background:var(--lv-bg); border:1.5px solid rgba(5,150,105,.2); border-radius:16px; padding:20px 24px; margin-bottom:28px; }
+  .asc-hl-title { font-size:14px; font-weight:500; color:var(--lv-text); margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+  .asc-hl-desc { font-size:13px; color:var(--gris); line-height:1.65; }
+  .asc-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .asc-card { border-radius:18px; padding:24px 20px; border:1.5px solid var(--crema-oscuro); background:var(--blanco); transition:all .2s; }
+  .asc-card:hover { border-color:var(--lv-mid); background:var(--lv-bg); box-shadow:0 6px 20px rgba(5,150,105,.08); }
+  .asc-card-wide { grid-column:span 2; background:var(--negro); border-color:transparent; }
+  .asc-card-wide:hover { background:#2A2A20; border-color:rgba(5,150,105,.3); }
+  .asc-icon { font-size:28px; margin-bottom:10px; display:block; }
+  .asc-name { font-size:14px; font-weight:500; color:var(--negro); margin-bottom:5px; }
+  .asc-card-wide .asc-name { color:var(--blanco); font-family:'Playfair Display',serif; font-size:17px; }
+  .asc-desc { font-size:12px; color:var(--gris); line-height:1.6; }
+  .asc-card-wide .asc-desc { color:rgba(253,252,248,.65); }
+  .btn-primary { background:var(--lv); color:var(--blanco); padding:14px 28px; border-radius:100px; font-size:15px; font-weight:500; text-decoration:none; border:none; cursor:pointer; transition:all .2s; display:inline-flex; align-items:center; gap:8px; }
+  .btn-primary:hover { background:var(--lv-dark); transform:translateY(-2px); box-shadow:0 8px 24px rgba(5,150,105,.28); }
+  .btn-ghost { color:var(--lv); font-size:15px; font-weight:500; text-decoration:none; border:1.5px solid var(--lv-mid); padding:13px 24px; border-radius:100px; transition:all .2s; display:inline-flex; align-items:center; gap:6px; }
+  .btn-ghost:hover { background:var(--lv-bg); }
+
+  .hero-right { position:relative; overflow:hidden; background:var(--lv-bg); display:flex; align-items:center; justify-content:center; animation:fadeIn .7s .2s ease both; }
+  .hero-illustration { width:100%; height:100%; display:flex; align-items:center; justify-content:center; padding:60px 40px; }
+
+  .info-card { position:absolute; background:var(--blanco); border-radius:16px; padding:14px 18px; box-shadow:0 8px 32px rgba(0,0,0,.10); display:flex; align-items:center; gap:12px; }
+  .info-card-1 { bottom:80px; left:-20px; animation:slideIn .6s .7s ease both; }
+  .info-card-2 { top:80px; right:24px; animation:slideIn .6s .85s ease both; }
+  .info-card-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+  .info-card-title { font-size:13px; font-weight:500; color:var(--negro); }
+  .info-card-sub { font-size:11px; color:var(--gris); margin-top:2px; }
+
+  /* ── SECTIONS COMMON ── */
+  .section-eyebrow { font-size:12px; font-weight:500; letter-spacing:.10em; text-transform:uppercase; color:var(--lv); margin-bottom:12px; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(26px,2.8vw,38px); font-weight:700; color:var(--negro); line-height:1.2; }
+  .section-sub { font-size:16px; color:var(--gris); line-height:1.75; max-width:560px; font-weight:300; margin-top:14px; }
+
+  /* ── PILARES ── */
+  .pilares { padding:96px 80px; background:var(--blanco); }
+  .pilares-header { margin-bottom:52px; }
+  .pilares-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .pilar-card { border-radius:24px; padding:36px 32px; position:relative; overflow:hidden; transition:transform .25s; }
+  .pilar-card:hover { transform:translateY(-4px); }
+  .pilar-card-1 { background:var(--lv-bg); }
+  .pilar-card-2 { background:var(--verde-suave); }
+  .pilar-emoji { font-size:40px; margin-bottom:20px; display:block; }
+  .pilar-title { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--negro); margin-bottom:14px; }
+  .pilar-text { font-size:15px; color:var(--gris); line-height:1.75; font-weight:300; }
+  .pilar-circle { position:absolute; bottom:-30px; right:-30px; width:120px; height:120px; border-radius:50%; opacity:.14; }
+  .pilar-card-1 .pilar-circle { background:var(--lv); }
+  .pilar-card-2 .pilar-circle { background:var(--verde-claro); }
+
+  /* ── METODOLOGÍA ── */
+  .metodologia { padding:96px 80px; background:var(--crema); }
+  .met-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .met-content h2 { font-family:'Playfair Display',serif; font-size:clamp(26px,2.8vw,38px); font-weight:700; line-height:1.2; margin-bottom:16px; }
+  .met-content h2 em { font-style:italic; color:var(--lv); }
+  .met-content p { font-size:15px; color:var(--gris); line-height:1.75; font-weight:300; margin-bottom:28px; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:32px; }
+  .tag { font-size:12px; font-weight:500; padding:6px 14px; border-radius:100px; border:1.5px solid; }
+  .tag-em  { background:var(--lv-bg);   color:var(--lv-text);  border-color:rgba(5,150,105,.2); }
+  .tag-gn  { background:var(--verde-suave); color:var(--verde); border-color:rgba(45,80,22,.2); }
+  .tag-am  { background:#FFFBEB; color:#92400E; border-color:rgba(217,119,6,.2); }
+  .tag-pu  { background:#F5F3FF; color:#5B21B6; border-color:rgba(91,33,182,.2); }
+  .tag-rs  { background:#FFF1F2; color:#9F1239; border-color:rgba(159,18,57,.2); }
+
+  /* steps */
+  .met-steps { display:flex; flex-direction:column; gap:0; }
+  .met-step { display:flex; gap:20px; padding:20px 0; border-bottom:1px solid var(--crema-oscuro); position:relative; }
+  .met-step:last-child { border-bottom:none; }
+  .met-step-num { width:36px; height:36px; border-radius:50%; background:var(--lv); color:white; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:500; flex-shrink:0; margin-top:2px; }
+  .met-step-title { font-size:15px; font-weight:500; color:var(--negro); margin-bottom:5px; }
+  .met-step-desc { font-size:13px; color:var(--gris); line-height:1.6; }
+
+  /* ── ACTIVIDADES ── */
+  .actividades { padding:96px 80px; background:var(--negro); position:relative; overflow:hidden; }
+  .act-bg { position:absolute; inset:0; pointer-events:none; background:radial-gradient(circle at 80% 25%, rgba(5,150,105,.18) 0%, transparent 50%), radial-gradient(circle at 15% 80%, rgba(125,172,57,.08) 0%, transparent 40%); }
+  .act-inner { position:relative; z-index:2; }
+  .act-header { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:48px; align-items:end; }
+  .act-header h2 { font-family:'Playfair Display',serif; font-size:clamp(26px,2.8vw,38px); font-weight:700; color:var(--blanco); line-height:1.2; }
+  .act-header h2 em { font-style:italic; color:var(--lv-mid); }
+  .act-header p { font-size:15px; color:rgba(253,252,248,.6); line-height:1.75; font-weight:300; }
+  .act-tabs { display:flex; gap:8px; margin-bottom:28px; flex-wrap:wrap; }
+  .act-tab { padding:9px 20px; border-radius:100px; font-size:13px; font-weight:500; cursor:pointer; border:1.5px solid rgba(255,255,255,.18); color:rgba(253,252,248,.6); background:transparent; transition:all .2s; font-family:'DM Sans',sans-serif; }
+  .act-tab:hover { border-color:rgba(255,255,255,.35); color:var(--blanco); background:rgba(255,255,255,.06); }
+  .act-tab.active { background:rgba(5,150,105,.25); border-color:var(--lv-mid); color:var(--blanco); }
+  .act-panel { display:none; }
+  .act-panel.visible { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; animation:fadeIn .3s ease; }
+  .act-item { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); border-radius:18px; padding:24px 20px; transition:all .2s; }
+  .act-item:hover { background:rgba(255,255,255,.10); border-color:rgba(5,150,105,.4); }
+  .act-icon { font-size:28px; margin-bottom:12px; display:block; }
+  .act-name { font-size:15px; font-weight:500; color:var(--blanco); margin-bottom:5px; }
+  .act-desc { font-size:12px; color:rgba(253,252,248,.5); line-height:1.6; }
+
+  /* ── TECNOLOGÍA ── */
+  .tech { padding:96px 80px; background:var(--blanco); }
+  .tech-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .tech-content h2 { font-family:'Playfair Display',serif; font-size:clamp(26px,2.8vw,38px); font-weight:700; line-height:1.2; margin-bottom:16px; }
+  .tech-content h2 em { font-style:italic; color:var(--lv); }
+  .tech-content p { font-size:15px; color:var(--gris); line-height:1.75; font-weight:300; margin-bottom:28px; }
+  .tech-stats { display:flex; gap:24px; margin-bottom:32px; }
+  .tech-stat-num { font-family:'Playfair Display',serif; font-size:34px; font-weight:700; color:var(--lv); line-height:1; }
+  .tech-stat-label { font-size:12px; color:var(--gris); margin-top:4px; }
+  .tech-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .tech-card { border-radius:18px; padding:24px 20px; border:1.5px solid var(--crema-oscuro); background:var(--crema); transition:all .2s; }
+  .tech-card:hover { border-color:var(--lv-mid); background:var(--lv-bg); box-shadow:0 6px 20px rgba(5,150,105,.08); }
+  .tech-card-feature { grid-column:span 2; background:var(--lv); border-color:transparent; }
+  .tech-card-feature:hover { background:var(--lv-dark); }
+  .tech-card-feature { box-shadow: 0 0 0 2px var(--lv-mid), 0 8px 32px rgba(5,150,105,.35); }
+  .tech-icon { font-size:28px; margin-bottom:10px; display:block; }
+  .tech-name { font-size:14px; font-weight:500; color:var(--negro); margin-bottom:5px; }
+  .tech-card-feature .tech-name { color:var(--blanco); font-family:'Playfair Display',serif; font-size:17px; }
+  .tech-desc { font-size:12px; color:var(--gris); line-height:1.6; }
+  .tech-card-feature .tech-desc { color:rgba(253,252,248,.7); }
+
+  /* ── BENEFICIOS ── */
+  .beneficios { padding:96px 80px; background:var(--crema); }
+  .ben-header { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:end; margin-bottom:52px; }
+  .ben-header h2 { font-family:'Playfair Display',serif; font-size:clamp(26px,2.8vw,38px); font-weight:700; line-height:1.2; }
+  .ben-header h2 em { font-style:italic; color:var(--lv); }
+  .ben-header p { font-size:15px; color:var(--gris); line-height:1.75; font-weight:300; }
+  .ben-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .ben-card { background:var(--blanco); border-radius:20px; padding:28px 22px; border:1.5px solid var(--crema-oscuro); transition:all .2s; }
+  .ben-card:hover { border-color:var(--lv-mid); transform:translateY(-3px); box-shadow:0 12px 32px rgba(5,150,105,.08); }
+  .ben-icon { font-size:32px; margin-bottom:16px; display:block; }
+  .ben-title { font-size:15px; font-weight:500; color:var(--negro); margin-bottom:10px; }
+  .ben-list { list-style:none; display:flex; flex-direction:column; gap:6px; }
+  .ben-list li { font-size:13px; color:var(--gris); line-height:1.5; display:flex; align-items:flex-start; gap:7px; }
+  .ben-list li::before { content:'→'; color:var(--lv); flex-shrink:0; margin-top:1px; }
+
+  /* ── GALERÍA ── */
+  .galeria { padding:96px 80px; background:var(--blanco); }
+  .galeria-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:36px; flex-wrap:wrap; gap:16px; }
+  /* masonry-style grid con 13 fotos */
+  .galeria-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:180px;
+    gap:12px;
+  }
+  .gi { border-radius:16px; overflow:hidden; background:var(--crema); position:relative; transition:transform .3s; }
+  .gi:hover { transform:scale(1.01); z-index:2; }
+  .gi img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease; }
+  .gi:hover img { transform:scale(1.05); }
+  .gi-ph {
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(135deg, var(--lv-bg) 0%, var(--crema-oscuro) 100%);
+  }
+  .gi-ph::before {
+    content:''; position:absolute; inset:0;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 24px, rgba(5,150,105,0.04) 24px, rgba(5,150,105,0.04) 25px);
+  }
+  .gi-ph-inner {
+    position:relative; z-index:1;
+    display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center; padding:16px;
+  }
+  .gi-ph-icon-wrap {
+    width:44px; height:44px; border-radius:12px;
+    background:rgba(5,150,105,0.1); border:1.5px dashed rgba(5,150,105,0.3);
+    display:flex; align-items:center; justify-content:center; font-size:20px;
+  }
+  .gi-ph-name {
+    font-family:'Playfair Display',serif; font-size:13px; font-weight:700;
+    color:var(--lv-text); opacity:.8;
+  }
+  .gi-ph-size {
+    display:inline-flex; align-items:center; gap:5px;
+    background:rgba(5,150,105,0.08); border:1px solid rgba(5,150,105,0.18);
+    border-radius:100px; padding:4px 12px;
+    font-size:10px; font-weight:500; color:var(--lv-text); opacity:.7; letter-spacing:.04em;
+  }
+  .gi-ph-size::before { content:'📐'; font-size:9px; }
+  /* featured cells */
+  .gi-tall  { grid-row:span 2; }
+  .gi-wide  { grid-column:span 2; }
+  .gi-label { position:absolute; bottom:12px; left:12px; background:rgba(26,26,20,.6); color:white; font-size:11px; padding:4px 10px; border-radius:6px; backdrop-filter:blur(4px); }
+
+  /* ── CONTACTO ── */
+  .contacto { padding:96px 80px; background:var(--crema); }
+  .contacto-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+  .contacto-left h2 { font-family:'Playfair Display',serif; font-size:clamp(26px,2.8vw,36px); font-weight:700; line-height:1.2; margin-bottom:14px; }
+  .contacto-left p { font-size:15px; color:var(--gris); line-height:1.75; font-weight:300; margin-bottom:28px; }
+  .contact-items { display:flex; flex-direction:column; gap:12px; }
+  .contact-item { display:flex; align-items:center; gap:14px; padding:14px 18px; background:var(--blanco); border-radius:12px; text-decoration:none; color:var(--negro); border:1.5px solid transparent; transition:all .2s; }
+  .contact-item:hover { border-color:var(--lv-mid); background:var(--lv-bg); }
+  .contact-icon { width:38px; height:38px; border-radius:10px; background:var(--lv-bg); display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
+  .contact-label { font-size:11px; color:var(--gris); text-transform:uppercase; letter-spacing:.06em; margin-bottom:2px; }
+  .contact-value { font-size:14px; font-weight:500; }
+
+  /* level nav */
+  .niveles-nav { margin-top:32px; padding:24px; background:var(--blanco); border-radius:18px; border:1.5px solid var(--crema-oscuro); }
+  .niveles-nav-title { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.08em; color:var(--gris); margin-bottom:14px; }
+  .niveles-nav-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .nivel-link { display:flex; align-items:center; gap:9px; padding:10px 13px; border-radius:9px; text-decoration:none; color:var(--negro); font-size:13px; transition:all .2s; border:1.5px solid transparent; }
+  .nivel-link:hover { background:var(--crema); border-color:var(--crema-oscuro); color:var(--verde); }
+  .nivel-link.current { background:var(--lv-bg); color:var(--lv-text); font-weight:500; border-color:rgba(5,150,105,.2); }
+
+  /* Form */
+  .form-card { background:var(--blanco); border-radius:24px; padding:36px; border:1.5px solid var(--crema-oscuro); }
+  .form-title { font-family:'Playfair Display',serif; font-size:21px; font-weight:700; margin-bottom:6px; }
+  .form-sub { font-size:13px; color:var(--gris); margin-bottom:22px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .form-group { display:flex; flex-direction:column; gap:5px; margin-bottom:13px; }
+  .form-group.full { grid-column:span 2; }
+  label { font-size:11px; font-weight:500; color:var(--gris); text-transform:uppercase; letter-spacing:.06em; }
+  input,select,textarea { font-family:'DM Sans',sans-serif; font-size:14px; color:var(--negro); background:var(--crema); border:1.5px solid var(--crema-oscuro); border-radius:10px; padding:11px 14px; outline:none; transition:border-color .2s; width:100%; appearance:none; }
+  input:focus,select:focus,textarea:focus { border-color:var(--lv); background:var(--blanco); }
+  textarea { resize:vertical; min-height:70px; }
+  .btn-form { width:100%; padding:14px; background:var(--lv); color:white; border:none; cursor:pointer; border-radius:10px; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:500; transition:all .2s; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:4px; }
+  .btn-form:hover { background:var(--lv-dark); transform:translateY(-1px); box-shadow:0 8px 24px rgba(5,150,105,.22); }
+  .form-disclaimer { font-size:11px; color:var(--gris); text-align:center; margin-top:10px; line-height:1.6; }
+
+  /* ── FOOTER ── */
+  footer { background:var(--negro); padding:56px 80px 36px; color:rgba(253,252,248,.6); }
+  .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:40px; }
+  .footer-brand-name { font-family:'Playfair Display',serif; font-size:19px; font-weight:700; color:var(--blanco); margin-bottom:10px; }
+  .footer-brand-desc { font-size:13px; line-height:1.7; max-width:260px; font-weight:300; }
+  .footer-col-title { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.08em; color:var(--blanco); margin-bottom:14px; }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .footer-links a { color:rgba(253,252,248,.5); font-size:13px; text-decoration:none; transition:color .2s; }
+  .footer-links a:hover { color:var(--verde-claro); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding-top:20px; display:flex; align-items:center; justify-content:space-between; font-size:12px; flex-wrap:wrap; gap:10px; }
+  .footer-bottom a { color:rgba(253,252,248,.35); text-decoration:none; transition:color .2s; }
+  .footer-bottom a:hover { color:var(--verde-claro); }
+
+  /* Level color strip in footer */
+  .footer-level-dot { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:rgba(253,252,248,.4); }
+  .footer-level-dot::before { content:''; width:10px; height:10px; border-radius:50%; background:var(--lv); display:inline-block; }
+
+  /* ── WA ── */
+  .wa-float { position:fixed; bottom:28px; right:28px; z-index:200; width:56px; height:56px; background:#25D366; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(37,211,102,.4); text-decoration:none; transition:all .2s; }
+  .wa-float:hover { transform:scale(1.08); }
+  .wa-float svg { width:26px; height:26px; fill:white; }
+
+  @keyframes fadeUp  { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+  @keyframes slideIn { from{opacity:0;transform:translateX(-16px)} to{opacity:1;transform:translateX(0)} }
+
+  @media (max-width:900px) {
+    nav,.breadcrumb { padding-left:24px; padding-right:24px; }
+    .nav-links { display:none; }
+    .breadcrumb { display:none; }
+    .hero { grid-template-columns:1fr; padding-top:80px; }
+    .hero-left { padding:48px 24px 40px; }
+    .hero-right { min-height:300px; }
+    .pilares,.metodologia,.asc,.actividades,.tech,.beneficios,.galeria,.contacto,footer { padding-left:24px; padding-right:24px; }
+    .pilares-grid,.met-inner,.asc-inner,.tech-inner,.contacto-inner,.ben-header { grid-template-columns:1fr; gap:28px; }
+    .act-header,.ben-grid { grid-template-columns:1fr 1fr; }
+    .act-panel.visible { grid-template-columns:1fr 1fr; }
+    .footer-top { grid-template-columns:1fr 1fr; gap:28px; }
+    .form-row { grid-template-columns:1fr; }
+    .form-group.full { grid-column:span 1; }
+    .galeria-grid { grid-template-columns:1fr 1fr; grid-auto-rows:160px; }
+    .gi-wide { grid-column:span 1; }
+    .niveles-nav-grid { grid-template-columns:1fr; }
+    .tech-grid { grid-template-columns:1fr; }
+    .tech-card-feature { grid-column:span 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="cedrus-home_rd.html" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.5 1.3 4.7 3.3 6L8 22h8l-1.3-8C16.7 12.7 18 10.5 18 8c0-3.5-2.5-6-6-6zm0 2c2.2 0 4 1.8 4 4 0 1.8-1 3.4-2.5 4.3l-.5.3.4 1.4H10.6l.4-1.4-.5-.3C9 11.4 8 9.8 8 8c0-2.2 1.8-4 4-4z"/></svg>
+    </div>
+    <span class="nav-logo-text">Instituto Cedrus</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="cedrus-home_rd.html">Inicio</a></li>
+    <li><a href="cedrus-maternal.html">Maternal</a></li>
+    <li><a href="cedrus-preescolar.html">Preescolar</a></li>
+    <li><a href="cedrus-primaria.html" class="active">Primaria</a></li>
+    <li><a href="cedrus-secundaria.html">Secundaria</a></li>
+    <li><a href="cedrus-bachillerato.html">Bachillerato</a></li>
+    <li><a href="#contacto" class="nav-cta">Solicitar información</a></li>
+  </ul>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="cedrus-home_rd.html">Instituto Cedrus</a>
+  <span class="breadcrumb-sep">›</span>
+  <span class="breadcrumb-current">Primaria</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="level-strip"></div>
+  <div class="dot d1"></div><div class="dot d2"></div>
+  <div class="dot d3"></div><div class="dot d4"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge">📚 Nivel Primaria</div>
+    <h1>Seis años para construir<br>las bases de<br>un <em>futuro brillante</em></h1>
+    <p class="hero-sub">Un modelo humanista-constructivista donde cada alumno es el protagonista de su propio aprendizaje. Tecnología, deporte, arte e idiomas integrados desde 1° hasta 6° grado.</p>
+    <div class="grade-pills">
+      <div class="grade-pill"><div class="grade-dot"></div>1° Grado</div>
+      <div class="grade-pill"><div class="grade-dot"></div>2° Grado</div>
+      <div class="grade-pill"><div class="grade-dot"></div>3° Grado</div>
+      <div class="grade-pill"><div class="grade-dot"></div>4° Grado</div>
+      <div class="grade-pill"><div class="grade-dot"></div>5° Grado</div>
+      <div class="grade-pill"><div class="grade-dot"></div>6° Grado</div>
+    </div>
+    <div class="asc-badge">
+      <div class="asc-badge-icon">⚡</div>
+      <div>
+        <div class="asc-badge-title">Sistema Educativo ASC</div>
+        <div class="asc-badge-sub">Neuropsicología aplicada · Acompañamiento personalizado · Smart Classroom</div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">
+        Solicitar información
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#asc" class="btn-ghost">Conocer el sistema ASC</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- FOTO HERO: reemplaza "foto-primaria-hero.jpg" con tu imagen (mín. 800×900 px, vertical) -->
+    <img src="foto-primaria-hero.jpg"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+         style="width:100%; height:100%; object-fit:cover; display:block;"
+         alt="Alumnos de Primaria Instituto Cedrus">
+    <!-- Placeholder visible hasta que subas la foto real -->
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; min-height:480px; background:var(--lv-bg); gap:16px;">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <div style="font-size:13px; color:#059669; opacity:.5; font-weight:500; letter-spacing:.08em; text-transform:uppercase;">Foto · 800 × 900 px</div>
+      <div style="font-size:12px; color:var(--gris); opacity:.6; font-weight:300;">foto-primaria-hero.jpg</div>
+    </div>
+
+    <div class="info-card info-card-1">
+      <div class="info-card-icon" style="background:var(--lv-bg)">🍎</div>
+      <div>
+        <div class="info-card-title">iPad por alumno</div>
+        <div class="info-card-sub">Tecnología integrada en cada grado</div>
+      </div>
+    </div>
+    <div class="info-card info-card-2">
+      <div class="info-card-icon" style="background:#F5F3FF">🤖</div>
+      <div>
+        <div class="info-card-title">Robótica e informática</div>
+        <div class="info-card-sub">Competencias digitales del siglo XXI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section class="pilares">
+  <div class="pilares-header">
+    <div class="section-eyebrow">Nuestro enfoque</div>
+    <h2 class="section-title">El alumno como protagonista<br>de su propio aprendizaje</h2>
+    <p class="section-sub">En Primaria Cedrus cada decisión pedagógica está diseñada para que el alumno desarrolle autonomía intelectual, pensamiento crítico y hábitos de estudio que lo acompañarán toda la vida.</p>
+  </div>
+  <div class="pilares-grid">
+    <div class="pilar-card pilar-card-1">
+      <span class="pilar-emoji">🎯</span>
+      <div class="pilar-title">Humanista y constructivista en acción</div>
+      <p class="pilar-text">Tenemos una perspectiva dinámica del proceso de aprendizaje donde los estudiantes son el agente principal. Es a través de sus propias experiencias como construyen el conocimiento, en un ambiente armónico que les permite involucrarse activamente y alcanzar su máximo rendimiento académico.</p>
+      <div class="pilar-circle"></div>
+    </div>
+    <div class="pilar-card pilar-card-2">
+      <span class="pilar-emoji">🧑‍🏫</span>
+      <div class="pilar-title">Docentes que acompañan, no solo enseñan</div>
+      <p class="pilar-text">Profesionistas con formación pedagógica específica y amplia experiencia que generan entornos de aprendizaje basados en la aplicación, investigación y colaboración, fomentando estrategias personalizadas que respetan los ritmos y necesidades de cada alumno.</p>
+      <div class="pilar-circle"></div>
+    </div>
+  </div>
+</section>
+
+<!-- METODOLOGÍA -->
+<section class="metodologia" id="metodologia">
+  <div class="met-inner">
+    <div class="met-content">
+      <div class="section-eyebrow">Sistema educativo</div>
+      <h2>Una metodología que<br><em>transforma la experiencia</em><br>de aprender</h2>
+      <p>Sustentada en la neuropsicología aplicada a la educación, nuestra metodología logra un aprendizaje natural, diferenciado y de alta calidad que involucra al alumno en todas sus dimensiones: emocional, física, social y cognitiva.</p>
+      <div class="tags">
+        <span class="tag tag-em">Neuropsicología educativa</span>
+        <span class="tag tag-gn">Aprendizaje activo</span>
+        <span class="tag tag-am">Competencias por grado</span>
+        <span class="tag tag-pu">Aprendizaje acelerado</span>
+        <span class="tag tag-rs">Desarrollo emocional</span>
+      </div>
+      <a href="#contacto" class="btn-primary">
+        Conocer el programa completo
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="met-steps">
+      <div class="met-step">
+        <div class="met-step-num">1</div>
+        <div>
+          <div class="met-step-title">Diagnóstico y personalización</div>
+          <div class="met-step-desc">Identificamos los estilos de aprendizaje de cada alumno para adaptar las estrategias pedagógicas desde el inicio del ciclo escolar.</div>
+        </div>
+      </div>
+      <div class="met-step">
+        <div class="met-step-num">2</div>
+        <div>
+          <div class="met-step-title">Participación significativa</div>
+          <div class="met-step-desc">Actividades basadas en aplicación, investigación y colaboración que generan conocimiento duradero, no memorización temporal.</div>
+        </div>
+      </div>
+      <div class="met-step">
+        <div class="met-step-num">3</div>
+        <div>
+          <div class="met-step-title">Competencias digitales integradas</div>
+          <div class="met-step-desc">La tecnología no es materia separada — está tejida en el currículo diario con iPads, robótica e informática aplicada.</div>
+        </div>
+      </div>
+      <div class="met-step">
+        <div class="met-step-num">4</div>
+        <div>
+          <div class="met-step-title">Formación integral continua</div>
+          <div class="met-step-desc">Deporte, arte, francés y valores como pilares permanentes, no actividades opcionales, de 1° a 6° grado.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SISTEMA ASC -->
+<section class="asc" id="asc">
+  <div class="asc-inner">
+    <div class="asc-content">
+      <div class="section-eyebrow">Sistema educativo</div>
+      <h2>Metodología <em>ASC</em><br>en cada aula de Primaria</h2>
+      <p>Cada salón de Primaria está equipado con tecnología Smart Classroom y opera bajo la metodología ASC — un sistema pedagógico basado en neuropsicología aplicada que adapta el aprendizaje a cada alumno.</p>
+      <div class="asc-hl">
+        <div class="asc-hl-title">⚡ Sistema ASC — Neuropsicología aplicada a la educación</div>
+        <div class="asc-hl-desc">El sistema ASC proporciona herramientas pedagógicas que conforman una metodología integral, con acompañamiento personalizado y directo de los profesores como uno de sus pilares más importantes. Aprendizaje acelerado, diferenciado y de alta calidad desde 1° hasta 6° grado.</div>
+      </div>
+      <a href="#contacto" class="btn-primary">
+        Conocer más sobre ASC
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="asc-grid">
+      <div class="asc-card asc-card-wide">
+        <span class="asc-icon">🖥️</span>
+        <div class="asc-name">Smart Classroom en cada aula</div>
+        <div class="asc-desc">Proyector, pizarrón interactivo, bocinas y conexión a internet integrados en cada salón. El ambiente físico está diseñado para potenciar el sistema ASC en los seis grados de Primaria.</div>
+      </div>
+      <div class="asc-card">
+        <span class="asc-icon">🧠</span>
+        <div class="asc-name">Aprendizaje acelerado</div>
+        <div class="asc-desc">Técnicas basadas en neuropsicología que optimizan la retención y comprensión en cada etapa del desarrollo.</div>
+      </div>
+      <div class="asc-card">
+        <span class="asc-icon">👤</span>
+        <div class="asc-name">Acompañamiento personalizado</div>
+        <div class="asc-desc">Cada alumno recibe seguimiento individual por parte del docente, adaptando el ritmo y las estrategias según su perfil.</div>
+      </div>
+      <div class="asc-card">
+        <span class="asc-icon">📊</span>
+        <div class="asc-name">Aprendizaje diferenciado</div>
+        <div class="asc-desc">El sistema adapta los contenidos y la evaluación al estilo de aprendizaje de cada niño, maximizando su potencial.</div>
+      </div>
+      <div class="asc-card">
+        <span class="asc-icon">🤝</span>
+        <div class="asc-name">Vínculo familia-escuela</div>
+        <div class="asc-desc">Comunicación constante con padres de familia sobre el avance académico y emocional de cada alumno.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVIDADES -->
+<section class="actividades" id="actividades">
+  <div class="act-bg"></div>
+  <div class="act-inner">
+    <div class="act-header">
+      <div>
+        <div class="section-eyebrow" style="color:var(--lv-mid)">Programa extracurricular</div>
+        <h2>Más de 14 actividades<br>para un desarrollo <em>verdaderamente integral</em></h2>
+      </div>
+      <p>Deportes, artes, idiomas y tecnología seleccionados para desarrollar diferentes inteligencias y habilidades a lo largo de los seis años de Primaria.</p>
+    </div>
+    <div class="act-tabs">
+      <button class="act-tab active" onclick="showTab(this,'dep')">⚽ Deportivas</button>
+      <button class="act-tab" onclick="showTab(this,'art')">🎨 Artísticas</button>
+      <button class="act-tab" onclick="showTab(this,'tec')">💻 Tecnología</button>
+    </div>
+
+    <div id="tab-dep" class="act-panel visible">
+      <div class="act-item"><span class="act-icon">🏊</span><div class="act-name">Natación</div><div class="act-desc">Desarrollo físico completo y habilidades acuáticas desde 1° grado.</div></div>
+      <div class="act-item"><span class="act-icon">⚽</span><div class="act-name">Fútbol</div><div class="act-desc">Trabajo en equipo, disciplina y coordinación en la cancha.</div></div>
+      <div class="act-item"><span class="act-icon">🤸</span><div class="act-name">Gimnasia</div><div class="act-desc">Flexibilidad, control corporal y confianza atlética.</div></div>
+      <div class="act-item"><span class="act-icon">♟️</span><div class="act-name">Ajedrez</div><div class="act-desc">Pensamiento estratégico, concentración y paciencia.</div></div>
+      <div class="act-item"><span class="act-icon">🏀</span><div class="act-name">Basquetbol</div><div class="act-desc">Habilidades motoras avanzadas y juego en equipo.</div></div>
+    </div>
+
+    <div id="tab-art" class="act-panel">
+      <div class="act-item"><span class="act-icon">💃</span><div class="act-name">Baile</div><div class="act-desc">Expresión corporal, ritmo y coordinación a través del movimiento.</div></div>
+      <div class="act-item"><span class="act-icon">🎵</span><div class="act-name">Música</div><div class="act-desc">Desarrollo auditivo, lectura musical y apreciación artística.</div></div>
+      <div class="act-item"><span class="act-icon">🖌️</span><div class="act-name">Artes creativas</div><div class="act-desc">Pintura, escultura y técnicas artísticas para expresar y crear.</div></div>
+      <div class="act-item"><span class="act-icon">📣</span><div class="act-name">Cheer Dance</div><div class="act-desc">Trabajo en equipo, ritmo, coordinación y espíritu de grupo.</div></div>
+      <div class="act-item"><span class="act-icon">🇫🇷</span><div class="act-name">Francés</div><div class="act-desc">Tercer idioma integrado como actividad artística y cultural.</div></div>
+    </div>
+
+    <div id="tab-tec" class="act-panel">
+      <div class="act-item"><span class="act-icon">💻</span><div class="act-name">Informática</div><div class="act-desc">Fundamentos de tecnología, uso responsable y productividad digital.</div></div>
+      <div class="act-item"><span class="act-icon">🤖</span><div class="act-name">Robótica</div><div class="act-desc">Programación, lógica computacional y pensamiento sistémico.</div></div>
+      <div class="act-item"><span class="act-icon">🍎</span><div class="act-name">iPad por alumno</div><div class="act-desc">Cada alumno cuenta con su propio iPad para actividades educativas integradas al currículo diario.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECNOLOGÍA -->
+<section class="tech">
+  <div class="tech-inner">
+    <div class="tech-content">
+      <div class="section-eyebrow">Tecnología educativa</div>
+      <h2>Formando <em>ciudadanos digitales</em><br>desde los 6 años</h2>
+      <p>En Primaria Cedrus la tecnología está completamente integrada al currículo. No es una clase aislada — es parte del día a día de cada alumno, en cada materia, desde 1° hasta 6° grado.</p>
+      <div class="tech-stats">
+        <div class="tech-stat">
+          <div class="tech-stat-num">1:1</div>
+          <div class="tech-stat-label">iPad por alumno</div>
+        </div>
+        <div class="tech-stat">
+          <div class="tech-stat-num">6</div>
+          <div class="tech-stat-label">Años de formación digital</div>
+        </div>
+        <div class="tech-stat">
+          <div class="tech-stat-num">+14</div>
+          <div class="tech-stat-label">Actividades disponibles</div>
+        </div>
+      </div>
+      <a href="#contacto" class="btn-primary">
+        Agendar visita al campus
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <span class="tech-icon">🍎</span>
+        <div class="tech-name">iPad para cada alumno</div>
+        <div class="tech-desc">Dispositivo personal que acompaña al alumno en todas las materias. Plataformas educativas certificadas y contenidos interactivos.</div>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">🤖</span>
+        <div class="tech-name">Robótica aplicada</div>
+        <div class="tech-desc">Construcción y programación de robots para desarrollar lógica, creatividad y resolución de problemas.</div>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">💻</span>
+        <div class="tech-name">Laboratorio de cómputo</div>
+        <div class="tech-desc">Instalaciones actualizadas con software educativo especializado para cada nivel de grado.</div>
+      </div>
+      <div class="tech-card">
+        <span class="tech-icon">🖥️</span>
+        <div class="tech-name">Aulas multimedia</div>
+        <div class="tech-desc">Pizarrones interactivos y recursos audiovisuales integrados en los 75+ aulas del campus.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS INSTALACIONES -->
+<section class="beneficios">
+  <div class="ben-header">
+    <div>
+      <div class="section-eyebrow">Infraestructura</div>
+      <h2>Instalaciones diseñadas<br>para <em>aprender mejor</em></h2>
+    </div>
+    <p>Amplias, seguras y modernas instalaciones apropiadas para el aprendizaje específico de cada grado de Primaria, en un campus completo con todo lo que un alumno necesita.</p>
+  </div>
+  <div class="ben-grid">
+    <div class="ben-card">
+      <span class="ben-icon">🏫</span>
+      <div class="ben-title">Instalaciones</div>
+      <ul class="ben-list">
+        <li>Espacios académicos, deportivos y artísticos</li>
+        <li>Mobiliario ergonómico por edad y grado</li>
+        <li>Aulas equipadas con recursos multimedia</li>
+        <li>Áreas verdes y patios de recreo amplios</li>
+      </ul>
+    </div>
+    <div class="ben-card">
+      <span class="ben-icon">🔒</span>
+      <div class="ben-title">Seguridad</div>
+      <ul class="ben-list">
+        <li>Cámaras en aulas y áreas de juego</li>
+        <li>Control de acceso durante toda la jornada</li>
+        <li>Personal de vigilancia permanente</li>
+        <li>Protocolos de emergencia actualizados</li>
+      </ul>
+    </div>
+    <div class="ben-card">
+      <span class="ben-icon">🍎</span>
+      <div class="ben-title">Tecnología Apple</div>
+      <ul class="ben-list">
+        <li>iPad disponible para cada estudiante</li>
+        <li>Laboratorio de informática actualizado</li>
+        <li>Taller de robótica con material propio</li>
+        <li>Plataformas educativas certificadas</li>
+      </ul>
+    </div>
+    <div class="ben-card">
+      <span class="ben-icon">👩‍🏫</span>
+      <div class="ben-title">Equipo docente</div>
+      <ul class="ben-list">
+        <li>Docentes con licenciatura en educación primaria</li>
+        <li>Especialistas en cada área y actividad</li>
+        <li>Capacitación continua certificada</li>
+        <li>Seguimiento académico personalizado</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA (13 fotos en layout tipo masonry) -->
+<section class="galeria">
+  <div class="galeria-header">
+    <div>
+      <div class="section-eyebrow">Galería</div>
+      <h2 class="section-title">La vida diaria en Primaria Cedrus</h2>
+    </div>
+    <a href="#contacto" class="btn-primary" style="font-size:14px;padding:12px 22px">
+      Agendar visita
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="galeria-grid">
+    <!-- row 1 -->
+    <div class="gi gi-tall">
+      <div class="gi-ph">
+        <div class="gi-ph-inner">
+          <div class="gi-ph-icon-wrap">📚</div>
+          <div class="gi-ph-name">Actividad en aula</div>
+          <div class="gi-ph-size">320 × 372 px</div>
+        </div>
+      </div>
+      <div class="gi-label">Aprendizaje activo</div>
+    </div>
+    <div class="gi gi-wide">
+      <div class="gi-ph">
+        <div class="gi-ph-inner">
+          <div class="gi-ph-icon-wrap">🎨</div>
+          <div class="gi-ph-name">Arte y creatividad</div>
+          <div class="gi-ph-size">652 × 180 px</div>
+        </div>
+      </div>
+    </div>
+    <div class="gi">
+      <div class="gi-ph">
+        <div class="gi-ph-inner">
+          <div class="gi-ph-icon-wrap">⚽</div>
+          <div class="gi-ph-name">Deporte</div>
+          <div class="gi-ph-size">320 × 180 px</div>
+        </div>
+      </div>
+    </div>
+    <!-- row 2 -->
+    <div class="gi">
+      <div class="gi-ph">
+        <div class="gi-ph-inner">
+          <div class="gi-ph-icon-wrap">🔬</div>
+          <div class="gi-ph-name">Ciencias</div>
+          <div class="gi-ph-size">320 × 180 px</div>
+        </div>
+      </div>
+    </div>
+    <div class="gi">
+      <div class="gi-ph">
+        <div class="gi-ph-inner">
+          <div class="gi-ph-icon-wrap">🎵</div>
+          <div class="gi-ph-name">Música</div>
+          <div class="gi-ph-size">320 × 180 px</div>
+        </div>
+      </div>
+    </div>
+    <!-- row 3 -->
+    <div class="gi gi-wide">
+      <div class="gi-ph">
+        <div class="gi-ph-inner">
+          <div class="gi-ph-icon-wrap">🏀</div>
+          <div class="gi-ph-name">Basquetbol</div>
+          <div class="gi-ph-size">652 × 180 px</div>
+        </div>
+      </div>
+      <div class="gi-label">Actividad deportiva</div>
+    </div>
+    <div class="gi">
+      <div class="gi-ph">
+        <div class="gi-ph-inner">
+          <div class="gi-ph-icon-wrap">💃</div>
+          <div class="gi-ph-name">Danza</div>
+          <div class="gi-ph-size">320 × 180 px</div>
+        </div>
+      </div>
+    </div>
+    <div class="gi">
+      <div class="gi-ph">
+        <div class="gi-ph-inner">
+          <div class="gi-ph-icon-wrap">🤖</div>
+          <div class="gi-ph-name">Robótica</div>
+          <div class="gi-ph-size">320 × 180 px</div>
+        </div>
+      </div>
+    </div>
+    <!-- row 4 -->
+    <div class="gi">
+      <div class="gi-ph">
+        <div class="gi-ph-inner">
+          <div class="gi-ph-icon-wrap">🎭</div>
+          <div class="gi-ph-name">Teatro</div>
+          <div class="gi-ph-size">320 × 180 px</div>
+        </div>
+      </div>
+    </div>
+    <div class="gi">
+      <div class="gi-ph">
+        <div class="gi-ph-inner">
+          <div class="gi-ph-icon-wrap">📐</div>
+          <div class="gi-ph-name">Matemáticas</div>
+          <div class="gi-ph-size">320 × 180 px</div>
+        </div>
+      </div>
+    </div>
+    <div class="gi gi-wide">
+      <div class="gi-ph">
+        <div class="gi-ph-inner">
+          <div class="gi-ph-icon-wrap">🌱</div>
+          <div class="gi-ph-name">Medio ambiente</div>
+          <div class="gi-ph-size">652 × 180 px</div>
+        </div>
+      </div>
+      <div class="gi-label">Campus Primaria</div>
+    </div>
+    <div class="gi">
+      <div class="gi-ph">
+        <div class="gi-ph-inner">
+          <div class="gi-ph-icon-wrap">🏊</div>
+          <div class="gi-ph-name">Natación</div>
+          <div class="gi-ph-size">320 × 180 px</div>
+        </div>
+      </div>
+    </div>
+    <div class="gi">
+      <div class="gi-ph">
+        <div class="gi-ph-inner">
+          <div class="gi-ph-icon-wrap">♟️</div>
+          <div class="gi-ph-name">Ajedrez</div>
+          <div class="gi-ph-size">320 × 180 px</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="contacto-inner">
+    <div class="contacto-left">
+      <div class="section-eyebrow">Admisiones Primaria</div>
+      <h2>¿Tu hijo tiene entre 6 y 12 años? Hablemos.</h2>
+      <p>Conoce el plan de estudios completo, las actividades extracurriculares y las instalaciones. Agenda una visita sin compromiso y resuelve todas tus dudas.</p>
+      <div class="contact-items">
+        <a href="tel:7712732403" class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><div class="contact-label">Teléfono</div><div class="contact-value">771 273 2403</div></div>
+        </a>
+        <a href="mailto:vinculacion@cedrus.edu.mx" class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div><div class="contact-label">Correo</div><div class="contact-value">vinculacion@cedrus.edu.mx</div></div>
+        </a>
+        <a href="https://web.whatsapp.com/send?phone=+527716990502&text=Me%20interesa%20el%20nivel%20Primaria%20de%20Instituto%20Cedrus" target="_blank" class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div><div class="contact-label">WhatsApp</div><div class="contact-value">771 699 0502</div></div>
+        </a>
+      </div>
+      <div class="niveles-nav">
+        <div class="niveles-nav-title">Otros niveles educativos</div>
+        <div class="niveles-nav-grid">
+          <a href="cedrus-maternal.html"   class="nivel-link">🌱 Maternal (1–3 años)</a>
+          <a href="cedrus-preescolar.html" class="nivel-link">🎨 Preescolar (3–6 años)</a>
+          <a href="cedrus-primaria.html"                      class="nivel-link current">📚 Primaria (6–12 años)</a>
+          <a href="cedrus-secundaria.html" class="nivel-link">🔬 Secundaria (12–15 años)</a>
+          <a href="cedrus-bachillerato.html" class="nivel-link">🎓 Bachillerato (15–18 años)</a>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="form-card">
+        <div class="form-title">Solicitar información de Primaria</div>
+        <div class="form-sub">Te respondemos en menos de 24 horas</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" id="nombre" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label>Apellido</label>
+            <input type="text" id="apellido" placeholder="Tu apellido">
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" id="telefono" placeholder="55 1234 5678">
+          </div>
+          <div class="form-group">
+            <label>Grado de interés</label>
+            <select id="grado">
+              <option value="">Selecciona...</option>
+              <option>1° Primaria</option>
+              <option>2° Primaria</option>
+              <option>3° Primaria</option>
+              <option>4° Primaria</option>
+              <option>5° Primaria</option>
+              <option>6° Primaria</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Correo electrónico</label>
+            <input type="email" id="email" placeholder="correo@ejemplo.com">
+          </div>
+          <div class="form-group full">
+            <label>¿Tienes alguna pregunta? (opcional)</label>
+            <textarea id="mensaje" placeholder="¿Tienen cupo disponible para 3° grado? ¿Cómo funciona el programa de robótica?"></textarea>
+          </div>
+        </div>
+        <button class="btn-form" onclick="handleSubmit(this)">
+          Enviar solicitud
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <div class="form-disclaimer">Al enviar aceptas nuestro <a href="https://www.cedrus.edu.mx" target="_blank" style="color:var(--lv)">aviso de privacidad</a>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Instituto Cedrus</div>
+      <div class="footer-brand-desc">Innovación, modernidad y trascendencia. Formando líderes con raíces desde Pachuca, Hidalgo.</div>
+      <div style="margin-top:16px;display:flex;gap:10px">
+        <a href="https://www.facebook.com/InstitutoCedrus/" target="_blank" style="width:34px;height:34px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:13px;text-decoration:none" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">f</a>
+        <a href="https://www.instagram.com/instcedrus/" target="_blank" style="width:34px;height:34px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:12px;text-decoration:none" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">ig</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Niveles</div>
+      <ul class="footer-links">
+        <li><a href="cedrus-maternal.html">Maternal</a></li>
+        <li><a href="cedrus-preescolar.html">Preescolar</a></li>
+        <li><a href="#" style="color:var(--lv-mid)!important">Primaria ←</a></li>
+        <li><a href="cedrus-secundaria.html">Secundaria</a></li>
+        <li><a href="cedrus-bachillerato.html">Bachillerato</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Institución</div>
+      <ul class="footer-links">
+        <li><a href="cedrus-home_rd.html">Inicio</a></li>
+        <li><a href="cedrus-home_rd.html#propuesta">Filosofía</a></li>
+        <li><a href="cedrus-home_rd.html#instalaciones">Instalaciones</a></li>
+        <li><a href="cedrus-reglamento.html">Reglamento</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contacto</div>
+      <ul class="footer-links">
+        <li><a href="tel:7712732403">771 273 2403</a></li>
+        <li><a href="mailto:vinculacion@cedrus.edu.mx">vinculacion@cedrus.edu.mx</a></li>
+        <li style="color:rgba(253,252,248,.35);font-size:12px;line-height:1.7">Blvd. L.D. Colosio 222,<br>Arboledas de San Javier,<br>Pachuca, Hgo.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span>© 2026 Instituto Cedrus, A.C.</span>
+      <span class="footer-level-dot">Primaria</span>
+    </div>
+    <div style="display:flex;gap:18px">
+      <a href="https://www.cedrus.edu.mx" target="_blank">Aviso de privacidad</a>
+      <a href="cedrus-reglamento.html">Reglamento</a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://web.whatsapp.com/send?phone=+527716990502&text=Me%20interesa%20el%20nivel%20Primaria%20de%20Instituto%20Cedrus" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+
+  function showTab(btn, tab) {
+    document.querySelectorAll('.act-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.act-panel').forEach(p => p.classList.remove('visible'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('visible');
+  }
+
+  function handleSubmit(btn) {
+    const nombre = document.getElementById('nombre').value;
+    const tel    = document.getElementById('telefono').value;
+    const email  = document.getElementById('email').value;
+    if (!nombre || (!tel && !email)) {
+      btn.textContent = '⚠ Completa nombre y teléfono o correo';
+      btn.style.background = '#C4521A';
+      setTimeout(() => {
+        btn.innerHTML = 'Enviar solicitud <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+        btn.style.background = 'var(--lv)';
+      }, 2500);
+      return;
+    }
+    btn.innerHTML = '✓ ¡Solicitud enviada! Te contactamos pronto';
+    btn.style.background = '#047857';
+    btn.disabled = true;
+  }
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }
+    });
+  }, { threshold:0.08 });
+
+  document.querySelectorAll('.pilar-card,.met-step,.act-item,.ben-card,.gi,.tech-card,.contact-item').forEach((el,i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(14px)';
+    el.style.transition = `opacity .45s ${i*.05}s ease, transform .45s ${i*.05}s ease`;
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>

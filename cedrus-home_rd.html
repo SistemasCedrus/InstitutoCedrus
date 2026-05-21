@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instituto Cedrus — Educación que transforma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #2D5016;
+    --verde-medio: #4A7C28;
+    --verde-claro: #7DAC39;
+    --verde-suave: #EBF2E0;
+    --crema: #F8F4EC;
+    --crema-oscuro: #EDE8DC;
+    --negro: #1A1A14;
+    --gris: #6B6B5E;
+    --gris-claro: #C5C3B8;
+    --blanco: #FDFCF8;
+    --acento: #C4521A;
+    --acento-claro: #F5E8DF;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanco);
+    color: var(--negro);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 72px;
+    background: rgba(253,252,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45,80,22,0.12);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(45,80,22,0.10); }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-mark {
+    width: 36px; height: 36px;
+    background: var(--verde);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-mark svg { width: 20px; height: 20px; fill: var(--blanco); }
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 700;
+    color: var(--verde);
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--gris);
+    font-size: 14px; font-weight: 400;
+    transition: color .2s;
+    letter-spacing: 0.01em;
+  }
+  .nav-links a:hover { color: var(--verde); }
+  .nav-cta {
+    background: var(--verde);
+    color: var(--blanco) !important;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    transition: background .2s, transform .1s !important;
+  }
+  .nav-cta:hover { background: var(--verde-medio) !important; transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    padding: 72px 0 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    background: var(--crema);
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 70% 30%, rgba(125,172,57,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 20% 80%, rgba(45,80,22,0.08) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 64px 80px 80px;
+    position: relative; z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--verde-suave);
+    color: var(--verde);
+    font-size: 12px; font-weight: 500;
+    padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 28px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    width: fit-content;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--verde-claro);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 4.5vw, 62px);
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--negro);
+    margin-bottom: 22px;
+    animation: fadeUp .6s .1s ease both;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--verde-medio);
+  }
+  .hero-sub {
+    font-size: 17px; color: var(--gris);
+    line-height: 1.7; max-width: 420px;
+    margin-bottom: 40px;
+    font-weight: 300;
+    animation: fadeUp .6s .2s ease both;
+  }
+  .hero-actions {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp .6s .3s ease both;
+  }
+  .btn-primary {
+    background: var(--verde);
+    color: var(--blanco);
+    padding: 15px 30px;
+    border-radius: 100px;
+    font-size: 15px; font-weight: 500;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: all .2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--verde-medio); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,80,22,0.25); }
+  .btn-secondary {
+    color: var(--verde);
+    font-size: 15px; font-weight: 500;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 15px 4px;
+    border-bottom: 1.5px solid var(--verde-claro);
+    transition: all .2s;
+  }
+  .btn-secondary:hover { gap: 10px; color: var(--verde-medio); }
+  .hero-stats {
+    display: flex; gap: 36px; margin-top: 52px;
+    padding-top: 32px;
+    border-top: 1px solid var(--crema-oscuro);
+    animation: fadeUp .6s .4s ease both;
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px; font-weight: 700; color: var(--verde);
+  }
+  .hero-stat-label { font-size: 12px; color: var(--gris); margin-top: 2px; letter-spacing: 0.04em; }
+  .hero-right {
+    position: relative; overflow: hidden;
+    animation: fadeIn .8s .2s ease both;
+  }
+  .hero-img-main {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block;
+  }
+  .hero-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(45,80,22,0.15) 0%, transparent 60%);
+  }
+  .hero-img-card {
+    position: absolute; bottom: 48px; left: -24px;
+    background: var(--blanco);
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    display: flex; align-items: center; gap: 14px;
+    min-width: 220px;
+    animation: slideRight .7s .6s ease both;
+  }
+  .hero-card-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--verde-suave);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .hero-card-icon svg { width: 22px; height: 22px; fill: var(--verde); }
+  .hero-card-title { font-size: 14px; font-weight: 500; color: var(--negro); }
+  .hero-card-sub { font-size: 12px; color: var(--gris); margin-top: 2px; }
+  .hero-img-badge {
+    position: absolute; top: 48px; right: 32px;
+    background: var(--acento);
+    color: white;
+    border-radius: 12px;
+    padding: 12px 16px;
+    text-align: center;
+    animation: slideLeft .7s .7s ease both;
+  }
+  .hero-img-badge strong { font-family: 'Playfair Display', serif; font-size: 22px; display: block; }
+  .hero-img-badge span { font-size: 11px; opacity: .85; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ─── NIVELES ─── */
+  .niveles {
+    padding: 96px 80px;
+    background: var(--blanco);
+  }
+  .section-eyebrow {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--verde-claro);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700; color: var(--negro);
+    line-height: 1.2;
+    margin-bottom: 48px;
+  }
+  .niveles-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  .nivel-card {
+    background: var(--crema);
+    border-radius: 20px;
+    padding: 28px 22px;
+    text-decoration: none;
+    color: var(--negro);
+    transition: all .25s;
+    border: 1.5px solid transparent;
+    position: relative; overflow: hidden;
+  }
+  .nivel-card::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--verde-claro);
+    transform: scaleX(0);
+    transition: transform .25s;
+    transform-origin: left;
+  }
+  .nivel-card:hover {
+    border-color: var(--verde-claro);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(45,80,22,0.12);
+    background: var(--blanco);
+  }
+  .nivel-card:hover::before { transform: scaleX(1); }
+  .nivel-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    font-size: 22px;
+  }
+  .nivel-age {
+    font-size: 11px; color: var(--gris); font-weight: 400;
+    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
+  }
+  .nivel-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700; margin-bottom: 8px;
+  }
+  .nivel-desc { font-size: 13px; color: var(--gris); line-height: 1.6; }
+  .nivel-arrow {
+    margin-top: 16px; display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 500; color: var(--verde-medio);
+    opacity: 0; transform: translateX(-4px);
+    transition: all .25s;
+  }
+  .nivel-card:hover .nivel-arrow { opacity: 1; transform: translateX(0); }
+
+  /* ─── PROPUESTA DE VALOR ─── */
+  .propuesta {
+    padding: 96px 80px;
+    background: var(--verde);
+    position: relative; overflow: hidden;
+  }
+  .propuesta-bg {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 80% 20%, rgba(125,172,57,0.2) 0%, transparent 50%),
+      radial-gradient(circle at 10% 80%, rgba(255,255,255,0.04) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  .propuesta-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    position: relative; z-index: 2;
+  }
+  .propuesta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3.5vw, 46px);
+    font-weight: 700; color: var(--blanco);
+    line-height: 1.15; margin-bottom: 24px;
+  }
+  .propuesta h2 em { font-style: italic; color: var(--verde-claro); }
+  .propuesta-sub { font-size: 16px; color: rgba(253,252,248,0.7); line-height: 1.75; margin-bottom: 36px; font-weight: 300; }
+  .propuesta-items { display: flex; flex-direction: column; gap: 20px; }
+  .propuesta-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all .2s;
+  }
+  .propuesta-item:hover { background: rgba(255,255,255,0.1); }
+  .propuesta-item-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: rgba(125,172,57,0.25);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+  }
+  .propuesta-item-title { font-size: 15px; font-weight: 500; color: var(--blanco); margin-bottom: 4px; }
+  .propuesta-item-desc { font-size: 13px; color: rgba(253,252,248,0.6); line-height: 1.6; }
+  .propuesta-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  .prop-stat {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 24px 20px;
+    transition: all .2s;
+  }
+  .prop-stat:hover { background: rgba(255,255,255,0.11); }
+  .prop-stat:first-child { grid-column: span 2; display: flex; align-items: center; gap: 20px; }
+  .prop-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; font-weight: 700; color: var(--verde-claro);
+    line-height: 1;
+  }
+  .prop-stat-num-sm {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700; color: var(--verde-claro);
+    line-height: 1;
+  }
+  .prop-stat-label { font-size: 13px; color: rgba(253,252,248,0.6); margin-top: 6px; line-height: 1.5; }
+  .prop-stat-label-sm { font-size: 13px; color: rgba(253,252,248,0.6); margin-top: 6px; line-height: 1.5; }
+  .prop-logos {
+    grid-column: span 2;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 20px;
+  }
+  .prop-logos-title { font-size: 11px; color: rgba(253,252,248,0.4); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px; }
+  .prop-logos-row { display: flex; align-items: center; gap: 20px; }
+  .prop-logo-pill {
+    background: rgba(255,255,255,0.1); border-radius: 8px;
+    padding: 8px 14px; font-size: 13px; font-weight: 500; color: rgba(253,252,248,0.8);
+  }
+
+  /* ─── INSTALACIONES ─── */
+  .instalaciones {
+    padding: 96px 80px;
+    background: var(--crema);
+  }
+  .instalaciones-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 48px; flex-wrap: wrap; gap: 20px;
+  }
+  .inst-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+  }
+  .inst-card {
+    border-radius: 20px; overflow: hidden; position: relative;
+    background: var(--crema-oscuro);
+    min-height: 220px;
+  }
+  .inst-card:first-child { grid-row: span 2; min-height: 460px; }
+  .inst-card-img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: block; transition: transform .4s ease;
+  }
+  .inst-card:hover .inst-card-img { transform: scale(1.04); }
+  .inst-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,26,20,0.7) 0%, transparent 50%);
+  }
+  .inst-card-label {
+    position: absolute; bottom: 20px; left: 20px;
+    color: white; font-size: 14px; font-weight: 500;
+  }
+  .inst-card-label small { display: block; font-size: 11px; opacity: .7; margin-top: 2px; font-weight: 300; }
+
+  /* Placeholder instalaciones cuando no hay foto real */
+  .inst-placeholder {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+    background: linear-gradient(135deg, var(--verde-suave) 0%, var(--crema-oscuro) 100%);
+  }
+  .inst-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 24px, rgba(45,80,22,0.04) 24px, rgba(45,80,22,0.04) 25px);
+  }
+  .inst-ph-inner {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    text-align: center; padding: 24px;
+  }
+  .inst-ph-icon-wrap {
+    width: 56px; height: 56px; border-radius: 16px;
+    background: rgba(45,80,22,0.1);
+    border: 1.5px dashed rgba(45,80,22,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+  .inst-ph-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--verde); opacity: .8;
+  }
+  .inst-ph-size {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(45,80,22,0.08);
+    border: 1px solid rgba(45,80,22,0.15);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 11px; font-weight: 500;
+    color: var(--verde); opacity: .7;
+    letter-spacing: 0.04em;
+  }
+  .inst-ph-size::before { content: '📐'; font-size: 10px; }
+
+  /* ─── CONTACTO / CTA PRINCIPAL ─── */
+  .cta-section {
+    padding: 96px 80px;
+    background: var(--blanco);
+  }
+  .cta-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .cta-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700; line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .cta-left p { font-size: 16px; color: var(--gris); line-height: 1.7; margin-bottom: 32px; font-weight: 300; }
+  .cta-contacts { display: flex; flex-direction: column; gap: 16px; }
+  .cta-contact-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px;
+    background: var(--crema);
+    border-radius: 14px;
+    text-decoration: none; color: var(--negro);
+    transition: all .2s;
+    border: 1.5px solid transparent;
+  }
+  .cta-contact-item:hover { border-color: var(--verde-claro); background: var(--verde-suave); }
+  .cta-contact-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--verde-suave);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .cta-contact-label { font-size: 11px; color: var(--gris); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+  .cta-contact-value { font-size: 15px; font-weight: 500; }
+
+  /* Formulario */
+  .form-card {
+    background: var(--crema);
+    border-radius: 24px;
+    padding: 40px;
+    border: 1.5px solid var(--crema-oscuro);
+  }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    margin-bottom: 6px; color: var(--negro);
+  }
+  .form-sub { font-size: 14px; color: var(--gris); margin-bottom: 28px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .form-group.full { grid-column: span 2; }
+  label { font-size: 12px; font-weight: 500; color: var(--gris); text-transform: uppercase; letter-spacing: 0.06em; }
+  input, select, textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; color: var(--negro);
+    background: var(--blanco);
+    border: 1.5px solid var(--crema-oscuro);
+    border-radius: 10px;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color .2s;
+    width: 100%;
+    appearance: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--verde-medio); }
+  textarea { resize: vertical; min-height: 80px; }
+  .btn-form {
+    width: 100%; padding: 15px;
+    background: var(--verde);
+    color: white;
+    border: none; cursor: pointer;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 500;
+    transition: all .2s;
+    margin-top: 4px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-form:hover { background: var(--verde-medio); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(45,80,22,.2); }
+  .form-disclaimer { font-size: 11px; color: var(--gris); text-align: center; margin-top: 12px; line-height: 1.6; }
+
+  /* ─── MAPA ─── */
+  .mapa-section {
+    padding: 0 80px 96px;
+    background: var(--blanco);
+  }
+  .mapa-inner {
+    border-radius: 24px; overflow: hidden;
+    border: 1.5px solid var(--crema-oscuro);
+  }
+  .mapa-header {
+    background: var(--crema);
+    padding: 24px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--crema-oscuro);
+  }
+  .mapa-address { font-size: 14px; color: var(--gris); display: flex; align-items: center; gap: 8px; }
+  .mapa-address strong { color: var(--negro); font-weight: 500; }
+  iframe { display: block; width: 100%; height: 360px; border: none; }
+  .mapa-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--verde);
+    color: white; text-decoration: none;
+    padding: 10px 20px; border-radius: 8px;
+    font-size: 13px; font-weight: 500;
+    transition: background .2s;
+  }
+  .mapa-link:hover { background: var(--verde-medio); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--negro);
+    padding: 60px 80px 40px;
+    color: rgba(253,252,248,0.6);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700; color: var(--blanco);
+    margin-bottom: 12px;
+  }
+  .footer-brand-desc { font-size: 14px; line-height: 1.7; max-width: 280px; font-weight: 300; }
+  .footer-col-title {
+    font-size: 12px; font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--blanco); margin-bottom: 16px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    color: rgba(253,252,248,0.55); font-size: 14px; text-decoration: none; transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--verde-claro); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom a { color: rgba(253,252,248,0.4); text-decoration: none; transition: color .2s; }
+  .footer-bottom a:hover { color: var(--verde-claro); }
+
+  /* ─── WHATSAPP FLOAT ─── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    width: 58px; height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+    transition: all .2s;
+    text-decoration: none;
+    animation: fadeIn 1s 1s ease both;
+  }
+  .wa-float:hover { transform: scale(1.08); box-shadow: 0 12px 32px rgba(37,211,102,0.5); }
+  .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+  /* ─── ANIMS ─── */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity:0; }
+    to   { opacity:1; }
+  }
+  @keyframes slideRight {
+    from { opacity:0; transform:translateX(-20px); }
+    to   { opacity:1; transform:translateX(0); }
+  }
+  @keyframes slideLeft {
+    from { opacity:0; transform:translateX(20px); }
+    to   { opacity:1; transform:translateX(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 60px 24px 40px; }
+    .hero-right { min-height: 320px; }
+    .niveles, .propuesta, .instalaciones, .cta-section, .mapa-section, footer { padding-left: 24px; padding-right: 24px; }
+    .niveles-grid { grid-template-columns: repeat(2, 1fr); }
+    .propuesta-inner, .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+    .inst-grid { grid-template-columns: 1fr 1fr; }
+    .inst-card:first-child { grid-column: span 2; grid-row: auto; min-height: 280px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: span 1; }
+    .propuesta-visual { grid-template-columns: 1fr; }
+    .prop-stat:first-child { grid-column: span 1; }
+    .prop-logos { grid-column: span 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="cedrus-home_rd.html" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.5 1.3 4.7 3.3 6L8 22h8l-1.3-8C16.7 12.7 18 10.5 18 8c0-3.5-2.5-6-6-6zm0 2c2.2 0 4 1.8 4 4 0 1.8-1 3.4-2.5 4.3l-.5.3.4 1.4H10.6l.4-1.4-.5-.3C9 11.4 8 9.8 8 8c0-2.2 1.8-4 4-4z"/></svg>
+    </div>
+    <span class="nav-logo-text">Instituto Cedrus</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#niveles">Niveles</a></li>
+    <li><a href="#instalaciones">Instalaciones</a></li>
+    <li><a href="#propuesta">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#contacto" class="nav-cta">Agenda una visita</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Inscripciones abiertas 2025–2026
+    </div>
+    <h1>Educación que<br><em>transforma</em> vidas<br>desde el primer día</h1>
+    <p class="hero-sub">Desde Maternal hasta Bachillerato, formamos estudiantes con excelencia académica, valores sólidos y visión de futuro. Ubicados en Pachuca, Hidalgo.</p>
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">
+        Agenda una visita
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#niveles" class="btn-secondary">
+        Ver niveles educativos
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">12</div>
+        <div class="hero-stat-label">Años de trayectoria</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">700</div>
+        <div class="hero-stat-label">Alumnos activos</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">+25</div>
+        <div class="hero-stat-label">Aulas equipadas</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right" style="background: var(--verde-suave); display:flex; align-items:center; justify-content:center; overflow:hidden;">
+    <!-- FOTO HERO: reemplaza "foto-inicio-hero.jpg" con tu imagen (mín. 800×900 px, vertical) -->
+    <img src="foto-inicio-hero.jpg"
+         onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+         style="width:100%; height:100%; object-fit:cover; display:block;"
+         alt="Instituto Cedrus — Campus Pachuca">
+    <!-- Placeholder visible hasta que subas la foto real -->
+    <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; min-height:480px; background:var(--verde-suave); gap:16px;">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#2D5016" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".4"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <div style="font-size:13px; color:#2D5016; opacity:.5; font-weight:500; letter-spacing:.08em; text-transform:uppercase;">Foto · 800 × 900 px</div>
+      <div style="font-size:12px; color:#6B6B5E; opacity:.6; font-weight:300;">foto-inicio-hero.jpg</div>
+    </div>
+  </div>
+</section>
+
+<!-- NIVELES EDUCATIVOS -->
+<section class="niveles" id="niveles">
+  <div class="section-eyebrow">Oferta educativa</div>
+  <h2 class="section-title">Un camino completo<br>para tu hijo</h2>
+  <div class="niveles-grid">
+    <a href="cedrus-maternal.html" class="nivel-card">
+      <div class="nivel-icon" style="background:#FEF3C7">🌱</div>
+      <div class="nivel-age">1 – 3 años</div>
+      <div class="nivel-name">Maternal</div>
+      <p class="nivel-desc">Estimulación temprana en un ambiente seguro y afectuoso.</p>
+      <span class="nivel-arrow">Ver más →</span>
+    </a>
+    <a href="cedrus-preescolar.html" class="nivel-card">
+      <div class="nivel-icon" style="background:#DCFCE7">🎨</div>
+      <div class="nivel-age">3 – 6 años</div>
+      <div class="nivel-name">Preescolar</div>
+      <p class="nivel-desc">Desarrollo de habilidades cognitivas y sociales a través del juego.</p>
+      <span class="nivel-arrow">Ver más →</span>
+    </a>
+    <a href="cedrus-primaria.html" class="nivel-card">
+      <div class="nivel-icon" style="background:#DBEAFE">📚</div>
+      <div class="nivel-age">6 – 12 años</div>
+      <div class="nivel-name">Primaria</div>
+      <p class="nivel-desc">Bases académicas sólidas con enfoque en ciencias, arte y valores.</p>
+      <span class="nivel-arrow">Ver más →</span>
+    </a>
+    <a href="cedrus-secundaria.html" class="nivel-card">
+      <div class="nivel-icon" style="background:#F3E8FF">🔬</div>
+      <div class="nivel-age">12 – 15 años</div>
+      <div class="nivel-name">Secundaria</div>
+      <p class="nivel-desc">Pensamiento crítico, tecnología y preparación universitaria.</p>
+      <span class="nivel-arrow">Ver más →</span>
+    </a>
+    <a href="cedrus-bachillerato.html" class="nivel-card">
+      <div class="nivel-icon" style="background:#FEE2E2">🎓</div>
+      <div class="nivel-age">15 – 18 años</div>
+      <div class="nivel-name">Bachillerato</div>
+      <p class="nivel-desc">Preparación universitaria de excelencia. Egresados con perfil competitivo.</p>
+      <span class="nivel-arrow">Ver más →</span>
+    </a>
+  </div>
+</section>
+
+<!-- PROPUESTA DE VALOR -->
+<section class="propuesta" id="propuesta">
+  <div class="propuesta-bg"></div>
+  <div class="propuesta-inner">
+    <div>
+      <div class="section-eyebrow" style="color:var(--verde-claro)">¿Por qué Cedrus?</div>
+      <h2>Formación <em>integral</em><br>que va más allá<br>del salón de clases</h2>
+      <p class="propuesta-sub">No solo enseñamos materias. Formamos personas con carácter, curiosidad y capacidad de liderar su propio futuro.</p>
+      <div class="propuesta-items">
+        <div class="propuesta-item">
+          <div class="propuesta-item-icon">🏆</div>
+          <div>
+            <div class="propuesta-item-title">Excelencia académica</div>
+            <div class="propuesta-item-desc">Planes de estudio vigentes con metodologías activas y seguimiento personalizado a cada alumno.</div>
+          </div>
+        </div>
+        <div class="propuesta-item">
+          <div class="propuesta-item-icon">💻</div>
+          <div>
+            <div class="propuesta-item-title">Tecnología Apple en el aula</div>
+            <div class="propuesta-item-desc">Equipados con tecnología Apple para desarrollar competencias digitales desde los primeros años.</div>
+          </div>
+        </div>
+        <div class="propuesta-item">
+          <div class="propuesta-item-icon">⚽</div>
+          <div>
+            <div class="propuesta-item-title">12 talleres deportivos y artísticos</div>
+            <div class="propuesta-item-desc">Fútbol, basquet, danza, teatro, música y más. Porque el desarrollo integral no es opcional.</div>
+          </div>
+        </div>
+        <div class="propuesta-item">
+          <div class="propuesta-item-icon">🌳</div>
+          <div>
+            <div class="propuesta-item-title">Respeto al medio ambiente</div>
+            <div class="propuesta-item-desc">Formamos ciudadanos conscientes con programas de educación ambiental integrados al currículo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="propuesta-visual">
+      <div class="prop-stat" style="grid-column:span 2; display:flex; align-items:center; gap:20px;">
+        <div>
+          <div class="prop-stat-num">700</div>
+          <div class="prop-stat-label">alumnos confían en nosotros cada ciclo escolar</div>
+        </div>
+        <div style="width:1px; height:60px; background:rgba(255,255,255,.15); flex-shrink:0;"></div>
+        <div>
+          <div class="prop-stat-num">12</div>
+          <div class="prop-stat-label">años formando generaciones en Pachuca</div>
+        </div>
+      </div>
+      <div class="prop-stat">
+        <div class="prop-stat-num-sm">+25</div>
+        <div class="prop-stat-label-sm">aulas equipadas con tecnología de punta</div>
+      </div>
+      <div class="prop-stat">
+        <div class="prop-stat-num-sm">12</div>
+        <div class="prop-stat-label-sm">talleres artísticos y deportivos disponibles</div>
+      </div>
+      <div class="prop-logos">
+        <div class="prop-logos-title">Avalados y equipados por</div>
+        <div class="prop-logos-row">
+          <div class="prop-logo-pill">🍎 Apple</div>
+          <div class="prop-logo-pill">📋 SEP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALACIONES -->
+<section class="instalaciones" id="instalaciones">
+  <div class="instalaciones-header">
+    <div>
+      <div class="section-eyebrow">Nuestro campus</div>
+      <h2 class="section-title" style="margin-bottom:0">Las instalaciones que<br>tu hijo merece</h2>
+    </div>
+    <a href="#contacto" class="btn-primary">Agenda un recorrido</a>
+  </div>
+  <div class="inst-grid">
+    <div class="inst-card">
+      <div class="inst-placeholder">
+        <div class="inst-ph-inner">
+          <div class="inst-ph-icon-wrap">🏫</div>
+          <div class="inst-ph-name">Campus Principal</div>
+          <div class="inst-ph-size">820 × 460 px</div>
+        </div>
+      </div>
+      <div class="inst-card-overlay"></div>
+      <div class="inst-card-label">
+        Campus principal
+        <small>Blvd. L.D. Colosio 222, Arboledas de San Javier</small>
+      </div>
+    </div>
+    <div class="inst-card">
+      <div class="inst-placeholder">
+        <div class="inst-ph-inner">
+          <div class="inst-ph-icon-wrap">🖥️</div>
+          <div class="inst-ph-name">Laboratorios Apple</div>
+          <div class="inst-ph-size">400 × 220 px</div>
+        </div>
+      </div>
+      <div class="inst-card-overlay"></div>
+      <div class="inst-card-label">Laboratorios Apple<small>Tecnología de última generación</small></div>
+    </div>
+    <div class="inst-card">
+      <div class="inst-placeholder">
+        <div class="inst-ph-inner">
+          <div class="inst-ph-icon-wrap">⚽</div>
+          <div class="inst-ph-name">Canchas Deportivas</div>
+          <div class="inst-ph-size">400 × 220 px</div>
+        </div>
+      </div>
+      <div class="inst-card-overlay"></div>
+      <div class="inst-card-label">Canchas deportivas<small>Fútbol, basquet y más</small></div>
+    </div>
+    <div class="inst-card">
+      <div class="inst-placeholder">
+        <div class="inst-ph-inner">
+          <div class="inst-ph-icon-wrap">📖</div>
+          <div class="inst-ph-name">Biblioteca</div>
+          <div class="inst-ph-size">400 × 220 px</div>
+        </div>
+      </div>
+      <div class="inst-card-overlay"></div>
+      <div class="inst-card-label">Biblioteca<small>Acervo actualizado</small></div>
+    </div>
+    <div class="inst-card">
+      <div class="inst-placeholder">
+        <div class="inst-ph-inner">
+          <div class="inst-ph-icon-wrap">🎭</div>
+          <div class="inst-ph-name">Talleres y Auditorium</div>
+          <div class="inst-ph-size">400 × 220 px</div>
+        </div>
+      </div>
+      <div class="inst-card-overlay"></div>
+      <div class="inst-card-label">Talleres y auditorium<small>Arte, música y teatro</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="cta-section" id="contacto">
+  <div class="cta-inner">
+    <div class="cta-left">
+      <div class="section-eyebrow">Contáctanos</div>
+      <h2>Agenda una visita y conoce el campus</h2>
+      <p>Nuestro equipo de admisiones está listo para asesorarte. Conoce las instalaciones, el plan de estudios y los costos de colegiatura sin compromiso.</p>
+      <div class="cta-contacts">
+        <a href="tel:7712732403" class="cta-contact-item">
+          <div class="cta-contact-icon">📞</div>
+          <div>
+            <div class="cta-contact-label">Teléfono</div>
+            <div class="cta-contact-value">771 273 2403</div>
+          </div>
+        </a>
+        <a href="mailto:vinculacion@cedrus.edu.mx" class="cta-contact-item">
+          <div class="cta-contact-icon">✉️</div>
+          <div>
+            <div class="cta-contact-label">Correo electrónico</div>
+            <div class="cta-contact-value">vinculacion@cedrus.edu.mx</div>
+          </div>
+        </a>
+        <a href="https://web.whatsapp.com/send?phone=+527716990502&text=Me%20gustaría%20saber%20más%20acerca%20de%20ustedes" target="_blank" class="cta-contact-item">
+          <div class="cta-contact-icon">💬</div>
+          <div>
+            <div class="cta-contact-label">WhatsApp</div>
+            <div class="cta-contact-value">771 699 0502</div>
+          </div>
+        </a>
+        <div class="cta-contact-item" style="cursor:default">
+          <div class="cta-contact-icon">📍</div>
+          <div>
+            <div class="cta-contact-label">Dirección</div>
+            <div class="cta-contact-value" style="font-size:13px; font-weight:400; color:var(--gris)">Blvd. Luis Donaldo Colosio 222,<br>Arboledas de San Javier, Pachuca, Hgo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="form-card">
+        <div class="form-title">Solicita información</div>
+        <div class="form-sub">Te contactamos en menos de 24 horas</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label for="apellido">Apellido</label>
+            <input type="text" id="apellido" placeholder="Tu apellido">
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" placeholder="55 1234 5678">
+          </div>
+          <div class="form-group">
+            <label for="nivel">Nivel de interés</label>
+            <select id="nivel">
+              <option value="">Selecciona...</option>
+              <option>Maternal</option>
+              <option>Preescolar</option>
+              <option>Primaria</option>
+              <option>Secundaria</option>
+              <option>Bachillerato</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" placeholder="correo@ejemplo.com">
+          </div>
+          <div class="form-group full">
+            <label for="mensaje">¿Alguna pregunta específica? (opcional)</label>
+            <textarea id="mensaje" placeholder="¿Tienen cupo disponible para el ciclo 2025-2026? ¿Cuáles son los costos?"></textarea>
+          </div>
+        </div>
+        <button class="btn-form" onclick="handleSubmit(this)">
+          Enviar solicitud
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <div class="form-disclaimer">Al enviar aceptas nuestro <a href="https://www.cedrus.edu.mx" target="_blank" style="color:var(--verde-medio)">aviso de privacidad</a>. Tus datos nunca se comparten con terceros.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<div class="mapa-section">
+  <div class="mapa-inner">
+    <div class="mapa-header">
+      <div class="mapa-address">
+        <span>📍</span>
+        <div>
+          <strong>Instituto Cedrus</strong><br>
+          Blvd. Luis Donaldo Colosio 222, Arboledas de San Javier, Pachuca, Hgo.
+        </div>
+      </div>
+      <a href="https://maps.google.com/?q=Instituto+Cedrus+Pachuca" target="_blank" class="mapa-link">
+        Cómo llegar
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3746.5599890858034!2d-98.7778152846605!3d20.110672286502872!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1a09dde979859%3A0x1b91465f98b7e285!2sInstituto+Cedrus!5e0!3m2!1ses!2smx!4v1552168074678"
+      allowfullscreen loading="lazy"
+      title="Ubicación Instituto Cedrus en Google Maps">
+    </iframe>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Instituto Cedrus</div>
+      <div class="footer-brand-desc">Innovación, modernidad y trascendencia. Formando líderes con raíces desde Pachuca, Hidalgo.</div>
+      <div style="margin-top:20px; display:flex; gap:12px;">
+        <a href="https://www.facebook.com/InstitutoCedrus/" target="_blank" style="width:36px;height:36px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .2s; color:white; font-size:14px;" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">f</a>
+        <a href="https://www.instagram.com/instcedrus/" target="_blank" style="width:36px;height:36px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .2s; color:white; font-size:14px;" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">ig</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Niveles</div>
+      <ul class="footer-links">
+        <li><a href="cedrus-maternal.html">Maternal</a></li>
+        <li><a href="cedrus-preescolar.html">Preescolar</a></li>
+        <li><a href="cedrus-primaria.html">Primaria</a></li>
+        <li><a href="cedrus-secundaria.html">Secundaria</a></li>
+        <li><a href="cedrus-bachillerato.html">Bachillerato</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Institución</div>
+      <ul class="footer-links">
+        <li><a href="#propuesta">Nuestra filosofía</a></li>
+        <li><a href="#instalaciones">Instalaciones</a></li>
+        <li><a href="cedrus-reglamento.html">Reglamento</a></li>
+        <li><a href="#contacto">Admisiones</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contacto</div>
+      <ul class="footer-links">
+        <li><a href="tel:7712732403">771 273 2403</a></li>
+        <li><a href="mailto:vinculacion@cedrus.edu.mx">vinculacion@cedrus.edu.mx</a></li>
+        <li style="color:rgba(253,252,248,.4);font-size:13px;line-height:1.6;">Blvd. L.D. Colosio 222,<br>Arboledas de San Javier,<br>Pachuca, Hgo. C.P. 42080</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Instituto Cedrus, A.C. Todos los derechos reservados.</span>
+    <div style="display:flex;gap:20px;">
+      <a href="https://www.cedrus.edu.mx" target="_blank">Aviso de privacidad</a>
+      <a href="cedrus-reglamento.html">Reglamento institucional</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a href="https://web.whatsapp.com/send?phone=+527716990502&text=Me%20gustaría%20saber%20más%20acerca%20de%20ustedes,%20visité%20su%20sitio%20web."
+   class="wa-float" target="_blank" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Form submit handler (demo)
+  function handleSubmit(btn) {
+    const nombre = document.getElementById('nombre').value;
+    const email  = document.getElementById('email').value;
+    const tel    = document.getElementById('telefono').value;
+    if (!nombre || (!email && !tel)) {
+      btn.textContent = '⚠ Completa nombre y teléfono o correo';
+      btn.style.background = 'var(--acento)';
+      setTimeout(() => {
+        btn.innerHTML = 'Enviar solicitud <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+        btn.style.background = 'var(--verde)';
+      }, 2500);
+      return;
+    }
+    btn.innerHTML = '✓ ¡Solicitud enviada! Te contactamos pronto';
+    btn.style.background = '#3B6D11';
+    btn.disabled = true;
+  }
+
+  // Intersection Observer para animar secciones al entrar
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.nivel-card, .propuesta-item, .prop-stat, .cta-contact-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

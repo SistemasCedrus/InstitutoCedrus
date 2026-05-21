@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deportes y Artes — Instituto Cedrus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde:        #2D5016;
+    --verde-medio:  #4A7C28;
+    --verde-claro:  #7DAC39;
+    --verde-suave:  #EBF2E0;
+    --crema:        #F8F4EC;
+    --crema-oscuro: #EDE8DC;
+    --negro:        #1A1A14;
+    --gris:         #6B6B5E;
+    --gris-claro:   #C5C3B8;
+    --blanco:       #FDFCF8;
+    /* Página de deportes — color propio: verde fluorescente */
+    --lv:      #16A34A;
+    --lv-dark: #15803D;
+    --lv-mid:  #EAB308;
+    --lv-bg:   #F0FDF4;
+    --lv-bg2:  #BBF7D0;
+    --lv-text: #14532D;
+    /* categorías */
+    --dep:  #1D4ED8; --dep-bg: #EFF6FF;
+    --art:  #7C3AED; --art-bg: #F5F3FF;
+    --cheer:#16A34A; --cheer-bg:#F0FDF4;
+  }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--blanco); color:var(--negro); overflow-x:hidden; }
+
+  /* ── NAV ── */
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 48px; height:72px; background:rgba(253,252,248,.93); backdrop-filter:blur(12px); border-bottom:1px solid rgba(45,80,22,.12); transition:box-shadow .3s; }
+  nav.scrolled { box-shadow:0 2px 24px rgba(45,80,22,.10); }
+  .nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+  .nav-logo-mark { width:36px; height:36px; background:var(--verde); border-radius:8px; display:flex; align-items:center; justify-content:center; }
+  .nav-logo-mark svg { width:20px; height:20px; fill:var(--blanco); }
+  .nav-logo-text { font-family:'Playfair Display',serif; font-size:17px; font-weight:700; color:var(--verde); }
+  .nav-links { display:flex; align-items:center; gap:24px; list-style:none; }
+  .nav-links a { text-decoration:none; color:var(--gris); font-size:14px; transition:color .2s; }
+  .nav-links a:hover,.nav-links a.active { color:var(--verde); }
+  .nav-links a.active { font-weight:500; }
+  .nav-cta { background:var(--verde); color:var(--blanco)!important; padding:10px 22px; border-radius:100px; font-weight:500!important; transition:background .2s!important; }
+  .nav-cta:hover { background:var(--verde-medio)!important; }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb { position:fixed; top:72px; left:0; right:0; z-index:99; padding:10px 80px; background:var(--lv-bg); border-bottom:1px solid rgba(194,65,12,.12); display:flex; align-items:center; gap:8px; font-size:12px; color:var(--gris); }
+  .breadcrumb a { color:var(--lv); text-decoration:none; }
+  .breadcrumb a:hover { text-decoration:underline; }
+  .breadcrumb-sep { color:var(--gris-claro); }
+  .breadcrumb-current { color:var(--negro); font-weight:500; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height:100vh; padding-top:108px;
+    background:var(--crema);
+    position:relative; overflow:hidden;
+    display:flex; align-items:center;
+  }
+  .hero-overlay { position:absolute; inset:0; background:radial-gradient(ellipse at 30% 50%, rgba(22,163,74,.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, rgba(45,80,22,.06) 0%, transparent 50%); pointer-events:none; }
+  .level-strip { position:absolute; top:108px; left:0; right:0; height:3px; background:linear-gradient(90deg, transparent, var(--lv), var(--lv-mid), var(--lv), transparent); }
+
+  .hero-inner { position:relative; z-index:2; padding:0 80px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; width:100%; }
+  /*.hero-left { }*/
+  .hero-badge { display:inline-flex; align-items:center; gap:8px; background:var(--lv-bg); color:var(--lv-text); font-size:12px; font-weight:500; padding:7px 16px; border-radius:100px; margin-bottom:28px; width:fit-content; letter-spacing:.05em; text-transform:uppercase; border:1px solid rgba(22,163,74,.25); animation:fadeUp .5s ease both; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(42px,5vw,68px); font-weight:700; line-height:1.06; color:var(--negro); margin-bottom:20px; animation:fadeUp .5s .1s ease both; }
+  .hero h1 em { font-style:italic; color:var(--lv); display:block; }
+  .hero-sub { font-size:17px; color:var(--gris); line-height:1.75; max-width:460px; margin-bottom:36px; font-weight:300; animation:fadeUp .5s .2s ease both; }
+
+  /* contadores animados */
+  .hero-counters { display:flex; gap:32px; margin-bottom:36px; animation:fadeUp .5s .25s ease both; }
+  /*.counter { }*/
+  .counter-num { font-family:'Playfair Display',serif; font-size:44px; font-weight:700; color:var(--lv); line-height:1; }
+  .counter-label { font-size:12px; color:var(--gris); margin-top:4px; text-transform:uppercase; letter-spacing:.06em; }
+
+  .hero-actions { display:flex; gap:14px; flex-wrap:wrap; animation:fadeUp .5s .3s ease both; }
+  .btn-primary { background:var(--lv); color:var(--blanco); padding:14px 28px; border-radius:100px; font-size:15px; font-weight:500; text-decoration:none; border:none; cursor:pointer; transition:all .2s; display:inline-flex; align-items:center; gap:8px; }
+  .btn-primary:hover { background:var(--lv-dark); transform:translateY(-2px); box-shadow:0 8px 28px rgba(22,163,74,.3); }
+  .btn-ghost { color:var(--verde); font-size:15px; font-weight:500; text-decoration:none; border:1.5px solid var(--verde-claro); padding:13px 24px; border-radius:100px; transition:all .2s; display:inline-flex; align-items:center; gap:6px; }
+  .btn-ghost:hover { background:var(--verde-suave); border-color:var(--verde); }
+
+  /* hero right — mosaico refinado */
+  .hero-right {
+    position:relative; overflow:hidden;
+    background:var(--blanco);
+    display:flex; align-items:center; justify-content:center;
+    border-left:1px solid var(--crema-oscuro);
+    animation:fadeIn .7s .3s ease both;
+    padding:36px 32px;
+  }
+  .hero-mosaic {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-template-rows:repeat(4,90px);
+    gap:8px; width:100%;
+  }
+  .mos-card {
+    border-radius:14px;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:6px;
+    border:1.5px solid;
+    position:relative; overflow:hidden;
+    cursor:default;
+    transition:transform .22s ease, box-shadow .22s ease, background .22s ease;
+    animation:fadeUp .4s ease both;
+    background:var(--blanco);
+  }
+  .mos-card:hover {
+    transform:translateY(-3px) scale(1.03);
+    z-index:3;
+  }
+  .mos-card::after {
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(135deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.5) 50%, rgba(255,255,255,0) 60%);
+    transform:translateX(-100%);
+    transition:transform .4s ease;
+  }
+  .mos-card:hover::after { transform:translateX(100%); }
+  .mos-emoji { font-size:30px; line-height:1; z-index:1; }
+  .mos-name  { font-size:12px; font-weight:500; color:var(--negro); text-align:center; line-height:1.2; z-index:1; }
+  .mos-cat   { font-size:10px; color:var(--gris); letter-spacing:.04em; z-index:1; }
+
+  /* ── colores individuales por disciplina ── */
+  .mos-futbol    { border-color:rgba(22,163,74,.3);  background:#F0FDF4; }
+  .mos-futbol:hover    { background:#DCFCE7; border-color:#16A34A; box-shadow:0 4px 20px rgba(22,163,74,.2); }
+  .mos-basket    { border-color:rgba(234,88,12,.3);  background:#FFF7ED; }
+  .mos-basket:hover    { background:#FFEDD5; border-color:#EA580C; box-shadow:0 4px 20px rgba(234,88,12,.2); }
+  .mos-natacion  { border-color:rgba(14,165,233,.3); background:#F0F9FF; }
+  .mos-natacion:hover  { background:#E0F2FE; border-color:#0EA5E9; box-shadow:0 4px 20px rgba(14,165,233,.2); }
+  .mos-gimnasia  { border-color:rgba(236,72,153,.3); background:#FDF2F8; }
+  .mos-gimnasia:hover  { background:#FCE7F3; border-color:#EC4899; box-shadow:0 4px 20px rgba(236,72,153,.2); }
+  .mos-ajedrez   { border-color:rgba(100,116,139,.3); background:#F8FAFC; }
+  .mos-ajedrez:hover   { background:#F1F5F9; border-color:#64748B; box-shadow:0 4px 20px rgba(100,116,139,.18); }
+  .mos-taekwondo { border-color:rgba(220,38,38,.3);  background:#FFF5F5; }
+  .mos-taekwondo:hover { background:#FEE2E2; border-color:#DC2626; box-shadow:0 4px 20px rgba(220,38,38,.2); }
+  .mos-folklore  { border-color:rgba(217,119,6,.3);  background:#FFFBEB; }
+  .mos-folklore:hover  { background:#FEF3C7; border-color:#D97706; box-shadow:0 4px 20px rgba(217,119,6,.2); }
+  .mos-musica    { border-color:rgba(124,58,237,.3); background:#FAF5FF; }
+  .mos-musica:hover    { background:#F3E8FF; border-color:#7C3AED; box-shadow:0 4px 20px rgba(124,58,237,.2); }
+  .mos-pintura   { border-color:rgba(13,148,136,.3); background:#F0FDFA; }
+  .mos-pintura:hover   { background:#CCFBF1; border-color:#0D9488; box-shadow:0 4px 20px rgba(13,148,136,.2); }
+  .mos-baile     { border-color:rgba(217,39,139,.3); background:#FDF4FF; }
+  .mos-baile:hover     { background:#FAE8FF; border-color:#C026D3; box-shadow:0 4px 20px rgba(217,39,139,.2); }
+  .mos-artplastica { border-color:rgba(6,182,212,.3); background:#ECFEFF; }
+  .mos-artplastica:hover { background:#CFFAFE; border-color:#06B6D4; box-shadow:0 4px 20px rgba(6,182,212,.2); }
+  .mos-cheer     { border-color:rgba(22,163,74,.35); background:#F0FDF4; }
+  .mos-cheer .mos-emoji { font-size:34px; }
+  .mos-cheer .mos-name  { font-size:14px; }
+  .mos-cheer:hover     { background:#DCFCE7; border-color:#16A34A; box-shadow:0 4px 24px rgba(22,163,74,.25); }
+  .mos-atletismo  { border-color:rgba(239,68,68,.3);   background:#FFF5F5; }
+  .mos-atletismo:hover  { background:#FEE2E2; border-color:#EF4444; box-shadow:0 4px 20px rgba(239,68,68,.2); }
+  .mos-voleibol   { border-color:rgba(245,158,11,.3);  background:#FFFBEB; }
+  .mos-voleibol:hover   { background:#FEF3C7; border-color:#F59E0B; box-shadow:0 4px 20px rgba(245,158,11,.2); }
+  .mos-ensamble   { border-color:rgba(99,102,241,.3);  background:#EEF2FF; }
+  .mos-ensamble:hover   { background:#E0E7FF; border-color:#6366F1; box-shadow:0 4px 20px rgba(99,102,241,.2); }
+  .mos-banda      { border-color:rgba(236,72,153,.3);  background:#FDF2F8; }
+  .mos-banda:hover      { background:#FCE7F3; border-color:#EC4899; box-shadow:0 4px 20px rgba(236,72,153,.2); }
+  .mos-activacion { border-color:rgba(234,179,8,.3);   background:#FEFCE8; }
+  .mos-activacion:hover { background:#FEF9C3; border-color:#EAB308; box-shadow:0 4px 20px rgba(234,179,8,.2); }
+  .mos-gym        { border-color:rgba(75,85,99,.3);    background:#F9FAFB; }
+  .mos-gym:hover        { background:#F3F4F6; border-color:#4B5563; box-shadow:0 4px 20px rgba(75,85,99,.18); }
+  /* stagger animations — 16 cards */
+  .mos-card:nth-child(1)  { animation-delay:.06s; }
+  .mos-card:nth-child(2)  { animation-delay:.10s; }
+  .mos-card:nth-child(3)  { animation-delay:.14s; }
+  .mos-card:nth-child(4)  { animation-delay:.18s; }
+  .mos-card:nth-child(5)  { animation-delay:.22s; }
+  .mos-card:nth-child(6)  { animation-delay:.26s; }
+  .mos-card:nth-child(7)  { animation-delay:.30s; }
+  .mos-card:nth-child(8)  { animation-delay:.34s; }
+  .mos-card:nth-child(9)  { animation-delay:.38s; }
+  .mos-card:nth-child(10) { animation-delay:.42s; }
+  .mos-card:nth-child(11) { animation-delay:.46s; }
+  .mos-card:nth-child(12) { animation-delay:.50s; }
+  .mos-card:nth-child(13) { animation-delay:.54s; }
+  .mos-card:nth-child(14) { animation-delay:.58s; }
+  .mos-card:nth-child(15) { animation-delay:.62s; }
+  .mos-card:nth-child(16) { animation-delay:.66s; }
+
+  /* ── SECTION COMMON ── */
+  .section-eyebrow { font-size:12px; font-weight:500; letter-spacing:.10em; text-transform:uppercase; color:var(--lv); margin-bottom:12px; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(26px,2.8vw,40px); font-weight:700; color:var(--negro); line-height:1.2; }
+  .section-title em { font-style:italic; color:var(--lv); }
+  .section-sub { font-size:15px; color:var(--gris); line-height:1.75; font-weight:300; margin-top:12px; }
+
+  /* ── CATEGORÍAS TABS ── */
+  .categorias { padding:96px 80px; background:var(--blanco); }
+  .cat-header { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:end; margin-bottom:48px; }
+  .cat-tabs { display:flex; gap:8px; margin-bottom:36px; }
+  .cat-tab { padding:11px 24px; border-radius:100px; font-size:14px; font-weight:500; cursor:pointer; border:1.5px solid var(--crema-oscuro); color:var(--gris); background:var(--crema); transition:all .2s; font-family:'DM Sans',sans-serif; }
+  .cat-tab:hover { border-color:var(--lv-mid); color:var(--negro); }
+  .cat-tab.active-dep { background:var(--dep-bg); border-color:rgba(29,78,216,.3); color:var(--dep); }
+  .cat-tab.active-art { background:var(--art-bg); border-color:rgba(124,58,237,.3); color:var(--art); }
+  .cat-tab.active-cheer { background:var(--cheer-bg); border-color:rgba(194,65,12,.3); color:var(--cheer); }
+  .cat-panel { display:none; }
+  .cat-panel.visible { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; animation:fadeIn .3s ease; }
+
+  /* discipline card */
+  .disc-card { border-radius:22px; overflow:hidden; border:1.5px solid var(--crema-oscuro); background:var(--blanco); transition:all .28s; position:relative; }
+  .disc-card:hover { transform:translateY(-5px); box-shadow:0 16px 48px rgba(0,0,0,.10); border-color:transparent; }
+  .disc-card-top { padding:32px 28px 20px; position:relative; }
+  .disc-card-top.dep-bg   { background:var(--dep-bg); }
+  .disc-card-top.art-bg   { background:var(--art-bg); }
+  .disc-card-top.cheer-bg { background:var(--cheer-bg); }
+  .disc-icon-big { font-size:52px; display:block; margin-bottom:14px; }
+  .disc-name { font-family:'Playfair Display',serif; font-size:21px; font-weight:700; color:var(--negro); margin-bottom:8px; }
+  .disc-cat-badge { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:500; padding:4px 12px; border-radius:100px; }
+  .badge-dep   { background:var(--dep-bg); color:var(--dep); border:1px solid rgba(29,78,216,.2); }
+  .badge-art   { background:var(--art-bg); color:var(--art); border:1px solid rgba(124,58,237,.2); }
+  .badge-cheer { background:var(--cheer-bg); color:var(--cheer); border:1px solid rgba(194,65,12,.2); }
+  .disc-card-body { padding:20px 28px 28px; }
+  .disc-desc { font-size:14px; color:var(--gris); line-height:1.7; font-weight:300; margin-bottom:16px; }
+  .disc-beneficios { display:flex; flex-direction:column; gap:6px; margin-bottom:16px; }
+  .disc-ben { font-size:12px; color:var(--gris); display:flex; align-items:flex-start; gap:7px; }
+  .disc-ben::before { content:'✓'; color:var(--verde-claro); font-weight:700; flex-shrink:0; }
+  .disc-niveles { display:flex; gap:6px; flex-wrap:wrap; }
+  .disc-nivel { font-size:11px; padding:4px 10px; border-radius:6px; font-weight:500; }
+  .nl-mat  { background:#FFFBEB; color:#92400E; }
+  .nl-pre  { background:#EFF6FF; color:#1D4ED8; }
+  .nl-pri  { background:#ECFDF5; color:#065F46; }
+  .nl-sec  { background:#FFFBEB; color:#78350F; }
+  .nl-bach { background:#F5F3FF; color:#5B21B6; }
+
+  /* ── BENEFICIOS GENERALES ── */
+  .beneficios { padding:96px 80px; background:var(--negro); position:relative; overflow:hidden; }
+  .ben-bg { position:absolute; inset:0; pointer-events:none; background:radial-gradient(circle at 80% 30%, rgba(249,115,22,.14) 0%, transparent 50%), radial-gradient(circle at 10% 70%, rgba(45,80,22,.10) 0%, transparent 40%); }
+  .ben-inner { position:relative; z-index:2; }
+  .ben-header { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:56px; align-items:end; }
+  .ben-header h2 { font-family:'Playfair Display',serif; font-size:clamp(26px,2.8vw,40px); font-weight:700; color:var(--blanco); line-height:1.2; }
+  .ben-header h2 em { font-style:italic; color:var(--lv-mid); }
+  .ben-header p { font-size:15px; color:rgba(253,252,248,.6); line-height:1.75; font-weight:300; }
+  .ben-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .ben-card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); border-radius:20px; padding:28px 22px; transition:all .2s; }
+  .ben-card:hover { background:rgba(249,115,22,.12); border-color:rgba(249,115,22,.25); }
+  .ben-icon { font-size:32px; margin-bottom:14px; display:block; }
+  .ben-title { font-size:15px; font-weight:500; color:var(--blanco); margin-bottom:8px; }
+  .ben-desc { font-size:13px; color:rgba(253,252,248,.55); line-height:1.65; }
+
+  /* ── TORNEOS Y LOGROS ── */
+  .logros { padding:96px 80px; background:var(--crema); }
+  .logros-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+  .logros-content h2 { font-family:'Playfair Display',serif; font-size:clamp(26px,2.8vw,38px); font-weight:700; line-height:1.2; margin-bottom:16px; }
+  .logros-content h2 em { font-style:italic; color:var(--lv); }
+  .logros-content p { font-size:15px; color:var(--gris); line-height:1.75; font-weight:300; margin-bottom:28px; }
+  .logro-item { display:flex; align-items:flex-start; gap:16px; padding:20px; background:var(--blanco); border-radius:16px; border:1.5px solid var(--crema-oscuro); margin-bottom:14px; transition:all .2s; }
+  .logro-item:hover { border-color:var(--lv-mid); background:var(--lv-bg); }
+  .logro-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+  .logro-title { font-size:15px; font-weight:500; color:var(--negro); margin-bottom:4px; }
+  .logro-desc { font-size:13px; color:var(--gris); line-height:1.6; }
+
+  /* inscripción card */
+  .inscripcion-card { background:var(--lv); border-radius:24px; padding:36px; color:var(--blanco); }
+  .inscripcion-card h3 { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; margin-bottom:12px; }
+  .inscripcion-card p { font-size:14px; color:rgba(253,252,248,.75); line-height:1.7; margin-bottom:24px; }
+  .inscripcion-steps { display:flex; flex-direction:column; gap:12px; margin-bottom:28px; }
+  .ins-step { display:flex; align-items:flex-start; gap:12px; }
+  .ins-step-num { width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,.15); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:500; flex-shrink:0; }
+  .ins-step-text { font-size:14px; color:rgba(253,252,248,.8); padding-top:3px; }
+  .btn-white { background:var(--blanco); color:var(--lv); padding:13px 26px; border-radius:100px; font-size:14px; font-weight:500; text-decoration:none; display:inline-flex; align-items:center; gap:7px; transition:all .2s; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; }
+  .btn-white:hover { background:var(--lv-bg); transform:translateY(-1px); }
+
+  /* ── GIMNASIO ── */
+  .gimnasio { padding:96px 80px; background:var(--negro); position:relative; overflow:hidden; }
+  .gimnasio-bg { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 75% 30%, rgba(22,163,74,.12) 0%, transparent 50%), radial-gradient(ellipse at 10% 80%, rgba(234,179,8,.06) 0%, transparent 40%); }
+  .gimnasio-inner { position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  /* badge especial */
+  .gym-badge-wrap { display:flex; gap:10px; margin-bottom:28px; flex-wrap:wrap; }
+  .gym-badge { display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:500; padding:6px 14px; border-radius:100px; }
+  .gym-badge-public { background:rgba(22,163,74,.18); color:#4ADE80; border:1px solid rgba(22,163,74,.3); }
+  .gym-badge-alum   { background:rgba(234,179,8,.15); color:#EAB308; border:1px solid rgba(234,179,8,.3); }
+  /* stats */
+  .gym-stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:32px; }
+  .gym-stat { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); border-radius:16px; padding:20px 18px; transition:all .2s; }
+  .gym-stat:hover { background:rgba(22,163,74,.12); border-color:rgba(22,163,74,.3); }
+  .gym-stat-icon { font-size:24px; margin-bottom:10px; display:block; }
+  .gym-stat-title { font-size:14px; font-weight:500; color:var(--blanco); margin-bottom:4px; }
+  .gym-stat-desc { font-size:12px; color:rgba(253,252,248,.5); line-height:1.6; }
+  /* horarios visual */
+  .gym-horarios { display:flex; flex-direction:column; gap:10px; }
+  .gym-horario-item { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09); border-radius:14px; transition:all .2s; }
+  .gym-horario-item:hover { background:rgba(22,163,74,.10); border-color:rgba(22,163,74,.25); }
+  .gym-horario-day { font-size:14px; font-weight:500; color:var(--blanco); display:flex; align-items:center; gap:10px; }
+  .gym-horario-day-dot { width:8px; height:8px; border-radius:50%; background:#4ADE80; flex-shrink:0; }
+  .gym-horario-time { font-size:13px; color:rgba(253,252,248,.6); font-weight:400; }
+  .gym-horario-item.weekend .gym-horario-day-dot { background:#EAB308; }
+  /* audiencias */
+  .gym-audiencias { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:28px; }
+  .gym-aud { border-radius:18px; padding:24px 22px; border:1.5px solid; }
+  .gym-aud-public { background:rgba(22,163,74,.08); border-color:rgba(22,163,74,.25); }
+  .gym-aud-alum   { background:rgba(234,179,8,.08);  border-color:rgba(234,179,8,.25); }
+  .gym-aud-icon { font-size:28px; margin-bottom:12px; display:block; }
+  .gym-aud-title { font-size:15px; font-weight:500; margin-bottom:6px; }
+  .gym-aud-public .gym-aud-title { color:#4ADE80; }
+  .gym-aud-alum   .gym-aud-title { color:#EAB308; }
+  .gym-aud-desc { font-size:13px; color:rgba(253,252,248,.55); line-height:1.6; }
+
+
+  .horarios-header { margin-bottom:48px; }
+  .horarios-note { background:var(--lv-bg); border:1.5px solid rgba(194,65,12,.15); border-radius:12px; padding:14px 20px; font-size:13px; color:var(--lv-text); margin-bottom:32px; display:flex; align-items:center; gap:8px; }
+  .hor-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .hor-table th { background:var(--negro); color:white; padding:12px 16px; text-align:left; font-weight:500; font-size:12px; letter-spacing:.04em; }
+  .hor-table th:first-child { border-radius:8px 0 0 0; }
+  .hor-table th:last-child { border-radius:0 8px 0 0; }
+  .hor-table td { padding:12px 16px; border-bottom:1px solid var(--crema-oscuro); color:var(--gris); vertical-align:middle; }
+  .hor-table tr:nth-child(even) td { background:var(--crema); }
+  .hor-table tr:hover td { background:var(--lv-bg); }
+  .nivel-chips { display:flex; gap:4px; flex-wrap:wrap; }
+  .chip { font-size:10px; padding:3px 8px; border-radius:4px; font-weight:500; }
+  .chip-mat  { background:#FFFBEB; color:#92400E; }
+  .chip-pre  { background:#EFF6FF; color:#1D4ED8; }
+  .chip-pri  { background:#ECFDF5; color:#065F46; }
+  .chip-sec  { background:#FFFBEB; color:#78350F; }
+  .chip-bach { background:#F5F3FF; color:#5B21B6; }
+  .cat-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+
+  /* ── CONTACTO ── */
+  .contacto { padding:96px 80px; background:var(--crema); }
+  .contacto-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+  .contacto-left h2 { font-family:'Playfair Display',serif; font-size:clamp(26px,2.8vw,36px); font-weight:700; line-height:1.2; margin-bottom:14px; }
+  .contacto-left p { font-size:15px; color:var(--gris); line-height:1.75; font-weight:300; margin-bottom:28px; }
+  .contact-items { display:flex; flex-direction:column; gap:12px; }
+  .contact-item { display:flex; align-items:center; gap:14px; padding:14px 18px; background:var(--blanco); border-radius:12px; text-decoration:none; color:var(--negro); border:1.5px solid transparent; transition:all .2s; }
+  .contact-item:hover { border-color:var(--lv-mid); background:var(--lv-bg); }
+  .contact-icon { width:38px; height:38px; border-radius:10px; background:var(--lv-bg); display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
+  .contact-label { font-size:11px; color:var(--gris); text-transform:uppercase; letter-spacing:.06em; margin-bottom:2px; }
+  .contact-value { font-size:14px; font-weight:500; }
+  .form-card { background:var(--blanco); border-radius:24px; padding:36px; border:1.5px solid var(--crema-oscuro); }
+  .form-title { font-family:'Playfair Display',serif; font-size:21px; font-weight:700; margin-bottom:6px; }
+  .form-sub { font-size:13px; color:var(--gris); margin-bottom:22px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .form-group { display:flex; flex-direction:column; gap:5px; margin-bottom:13px; }
+  .form-group.full { grid-column:span 2; }
+  label { font-size:11px; font-weight:500; color:var(--gris); text-transform:uppercase; letter-spacing:.06em; }
+  input,select,textarea { font-family:'DM Sans',sans-serif; font-size:14px; color:var(--negro); background:var(--crema); border:1.5px solid var(--crema-oscuro); border-radius:10px; padding:11px 14px; outline:none; transition:border-color .2s; width:100%; appearance:none; }
+  input:focus,select:focus,textarea:focus { border-color:var(--lv); background:var(--blanco); }
+  textarea { resize:vertical; min-height:70px; }
+  .btn-form { width:100%; padding:14px; background:var(--lv); color:white; border:none; cursor:pointer; border-radius:10px; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:500; transition:all .2s; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:4px; }
+  .btn-form:hover { background:var(--lv-dark); transform:translateY(-1px); box-shadow:0 8px 24px rgba(194,65,12,.25); }
+  .form-disclaimer { font-size:11px; color:var(--gris); text-align:center; margin-top:10px; line-height:1.6; }
+
+  /* ── FOOTER ── */
+  footer { background:var(--negro); padding:56px 80px 36px; color:rgba(253,252,248,.6); }
+  .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:40px; }
+  .footer-brand-name { font-family:'Playfair Display',serif; font-size:19px; font-weight:700; color:var(--blanco); margin-bottom:10px; }
+  .footer-brand-desc { font-size:13px; line-height:1.7; max-width:260px; font-weight:300; }
+  .footer-col-title { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.08em; color:var(--blanco); margin-bottom:14px; }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .footer-links a { color:rgba(253,252,248,.5); font-size:13px; text-decoration:none; transition:color .2s; }
+  .footer-links a:hover { color:var(--verde-claro); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding-top:20px; display:flex; align-items:center; justify-content:space-between; font-size:12px; flex-wrap:wrap; gap:10px; }
+  .footer-bottom a { color:rgba(253,252,248,.35); text-decoration:none; }
+  .footer-level-dot { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:rgba(253,252,248,.4); }
+  .footer-level-dot::before { content:''; width:10px; height:10px; border-radius:50%; background:var(--lv); display:inline-block; }
+
+  /* ── WA ── */
+  .wa-float { position:fixed; bottom:28px; right:28px; z-index:200; width:56px; height:56px; background:#25D366; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 24px rgba(37,211,102,.4); text-decoration:none; transition:all .2s; }
+  .wa-float:hover { transform:scale(1.08); }
+  .wa-float svg { width:26px; height:26px; fill:white; }
+
+  /* ── GALERÍA ── */
+  .galeria { padding:96px 80px; background:var(--blanco); }
+  .galeria-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:36px; flex-wrap:wrap; gap:16px; }
+  .gal-filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px; }
+  .gal-filter { padding:9px 20px; border-radius:100px; font-size:13px; font-weight:500; cursor:pointer; border:1.5px solid var(--crema-oscuro); color:var(--gris); background:var(--crema); transition:all .2s; font-family:'DM Sans',sans-serif; }
+  .gal-filter:hover { border-color:var(--lv-mid); color:var(--negro); }
+  .gal-filter.f-all   { background:var(--negro);      border-color:var(--negro);     color:var(--blanco); }
+  .gal-filter.f-dep   { background:var(--dep-bg);     border-color:rgba(29,78,216,.3);  color:var(--dep); }
+  .gal-filter.f-art   { background:var(--art-bg);     border-color:rgba(124,58,237,.3); color:var(--art); }
+  .gal-filter.f-cheer { background:var(--cheer-bg);   border-color:rgba(194,65,12,.3);  color:var(--cheer); }
+  /* masonry grid */
+  .gal-grid { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:200px; gap:12px; }
+  .gal-item { border-radius:16px; overflow:hidden; position:relative; background:var(--crema); cursor:pointer; transition:transform .3s, opacity .3s; }
+  .gal-item:hover { transform:scale(1.02); z-index:2; }
+  .gal-item.hidden { display:none; }
+  .gal-wide { grid-column:span 2; }
+  .gal-tall { grid-row:span 2; }
+  /* placeholder */
+  .gal-ph { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; transition:background .2s; }
+  .gal-ph-icon { font-size:34px; opacity:.25; }
+  .gal-ph-label { font-size:11px; color:var(--gris); opacity:.5; font-weight:500; }
+  /* overlay al hacer hover */
+  .gal-overlay { position:absolute; inset:0; background:rgba(26,26,20,.45); display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-end; padding:16px; opacity:0; transition:opacity .25s; }
+  .gal-item:hover .gal-overlay { opacity:1; }
+  .gal-overlay-title { font-size:13px; font-weight:500; color:white; line-height:1.3; }
+  .gal-overlay-cat { font-size:11px; color:rgba(255,255,255,.65); margin-top:3px; display:flex; align-items:center; gap:5px; }
+  .gal-overlay-cat-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+  /* colores de fondo por categoría para placeholders */
+  .ph-dep   { background:linear-gradient(135deg, var(--dep-bg), #DBEAFE); }
+  .ph-art   { background:linear-gradient(135deg, var(--art-bg), #EDE9FE); }
+  .ph-cheer { background:linear-gradient(135deg, var(--cheer-bg), #FFEDD5); }
+  /* contador de resultados */
+  .gal-count { font-size:13px; color:var(--gris); margin-bottom:20px; }
+  .gal-count strong { color:var(--negro); }
+  /* instrucción placeholder */
+  .gal-tip { background:var(--lv-bg); border:1.5px solid rgba(194,65,12,.15); border-radius:12px; padding:14px 20px; font-size:13px; color:var(--lv-text); margin-bottom:28px; display:flex; align-items:flex-start; gap:10px; line-height:1.6; }
+
+  @keyframes fadeUp  { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+
+  @media (max-width:900px) {
+    nav,.breadcrumb { padding-left:24px; padding-right:24px; }
+    .nav-links { display:none; }
+    .breadcrumb { display:none; }
+    .hero-inner { grid-template-columns:1fr; padding:48px 24px 40px; gap:32px; }
+    .hero-right { display:none; }
+    .categorias,.beneficios,.logros,.horarios,.contacto,footer { padding-left:24px; padding-right:24px; }
+    .cat-header,.ben-header,.logros-inner,.contacto-inner { grid-template-columns:1fr; gap:24px; }
+    .cat-panel.visible { grid-template-columns:1fr 1fr; }
+    .ben-grid { grid-template-columns:1fr 1fr; }
+    .footer-top { grid-template-columns:1fr 1fr; gap:28px; }
+    .form-row { grid-template-columns:1fr; }
+    .form-group.full { grid-column:span 1; }
+    .hero-counters { gap:20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="cedrus-home_rd.html" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.5 2 6 4.5 6 8c0 2.5 1.3 4.7 3.3 6L8 22h8l-1.3-8C16.7 12.7 18 10.5 18 8c0-3.5-2.5-6-6-6zm0 2c2.2 0 4 1.8 4 4 0 1.8-1 3.4-2.5 4.3l-.5.3.4 1.4H10.6l.4-1.4-.5-.3C9 11.4 8 9.8 8 8c0-2.2 1.8-4 4-4z"/></svg>
+    </div>
+    <span class="nav-logo-text">Instituto Cedrus</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="cedrus-home_rd.html">Inicio</a></li>
+    <li><a href="cedrus-maternal.html">Maternal</a></li>
+    <li><a href="cedrus-preescolar.html">Preescolar</a></li>
+    <li><a href="cedrus-primaria.html">Primaria</a></li>
+    <li><a href="cedrus-secundaria.html">Secundaria</a></li>
+    <li><a href="cedrus-bachillerato.html">Bachillerato</a></li>
+    <li><a href="#contacto" class="nav-cta">Inscribirse</a></li>
+  </ul>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="cedrus-home_rd.html">Instituto Cedrus</a>
+  <span class="breadcrumb-sep">›</span>
+  <span class="breadcrumb-current">Deportes y Artes</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="level-strip"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">🏆 Deportes y Artes</div>
+      <h1>Donde el talento<br><em>encuentra su lugar</em></h1>
+      <p class="hero-sub">16 disciplinas deportivas y artísticas disponibles para todos los niveles, de Maternal a Bachillerato. Porque la formación integral no es opcional — es parte del ADN de Instituto Cedrus.</p>
+      <div class="hero-counters">
+        <div class="counter">
+          <div class="counter-num">16</div>
+          <div class="counter-label">Disciplinas</div>
+        </div>
+        <div class="counter">
+          <div class="counter-num">5</div>
+          <div class="counter-label">Niveles</div>
+        </div>
+        <div class="counter">
+          <div class="counter-num">700</div>
+          <div class="counter-label">Alumnos activos</div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#inscripcion" class="btn-primary">
+          Inscribirse a una actividad
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#disciplinas" class="btn-ghost">Ver todas las disciplinas</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-mosaic">
+        <div class="mos-card mos-futbol">      <span class="mos-emoji">⚽</span><span class="mos-name">Fútbol</span>          <span class="mos-cat">Deporte</span></div>
+        <div class="mos-card mos-basket">      <span class="mos-emoji">🏀</span><span class="mos-name">Basquetbol</span>      <span class="mos-cat">Deporte</span></div>
+        <div class="mos-card mos-natacion">    <span class="mos-emoji">🏊</span><span class="mos-name">Natación</span>        <span class="mos-cat">Deporte</span></div>
+        <div class="mos-card mos-gimnasia">    <span class="mos-emoji">🤸</span><span class="mos-name">Gimnasia</span>        <span class="mos-cat">Deporte</span></div>
+        <div class="mos-card mos-atletismo">   <span class="mos-emoji">🏃</span><span class="mos-name">Atletismo</span>       <span class="mos-cat">Deporte</span></div>
+        <div class="mos-card mos-voleibol">    <span class="mos-emoji">🏐</span><span class="mos-name">Voleibol</span>        <span class="mos-cat">Deporte</span></div>
+        <div class="mos-card mos-ajedrez">     <span class="mos-emoji">♟️</span><span class="mos-name">Ajedrez</span>         <span class="mos-cat">Deporte mental</span></div>
+        <div class="mos-card mos-baile">       <span class="mos-emoji">💃</span><span class="mos-name">Baile</span>           <span class="mos-cat">Arte</span></div>
+        <div class="mos-card mos-folklore">    <span class="mos-emoji">🎭</span><span class="mos-name">Folklore</span>        <span class="mos-cat">Arte</span></div>
+        <div class="mos-card mos-musica">      <span class="mos-emoji">🎵</span><span class="mos-name">Música</span>          <span class="mos-cat">Arte</span></div>
+        <div class="mos-card mos-artplastica"> <span class="mos-emoji">🎨</span><span class="mos-name">Artes creativas</span><span class="mos-cat">Arte</span></div>
+        <div class="mos-card mos-cheer">       <span class="mos-emoji">📣</span><span class="mos-name">Cheer Dance</span>     <span class="mos-cat">Deporte · Arte</span></div>
+        <div class="mos-card mos-ensamble">    <span class="mos-emoji">🎸</span><span class="mos-name">Ensamble musical</span><span class="mos-cat">Arte</span></div>
+        <div class="mos-card mos-banda">       <span class="mos-emoji">🎺</span><span class="mos-name">Banda versátil</span> <span class="mos-cat">Arte</span></div>
+        <div class="mos-card mos-activacion">  <span class="mos-emoji">⚡</span><span class="mos-name">Activación física</span><span class="mos-cat">Deporte</span></div>
+        <div class="mos-card mos-gym">         <span class="mos-emoji">🏋️</span><span class="mos-name">Gym</span>             <span class="mos-cat">Deporte</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINAS — TODAS SIN TABS -->
+<section class="categorias" id="disciplinas">
+  <div class="cat-header">
+    <div>
+      <div class="section-eyebrow">Oferta completa</div>
+      <h2 class="section-title">Las 16 disciplinas<br>de <em>Instituto Cedrus</em></h2>
+    </div>
+    <p class="section-sub">Cada disciplina está disponible para los niveles indicados y forma parte integral del programa educativo — no es un servicio adicional ni costo extra.</p>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+
+    <div class="disc-card">
+      <div class="disc-card-top dep-bg"><span class="disc-icon-big">⚽</span><div class="disc-name">Fútbol</div><span class="disc-cat-badge badge-dep">⚽ Deporte</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">Técnica individual y táctica colectiva adaptada a cada edad. Fomenta el trabajo en equipo, la disciplina y la resistencia cardiovascular.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Coordinación y resistencia cardiovascular</div><div class="disc-ben">Trabajo en equipo y comunicación</div><div class="disc-ben">Disciplina y respeto a las reglas</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-pre">Preescolar</span><span class="disc-nivel nl-pri">Primaria</span><span class="disc-nivel nl-sec">Secundaria</span><span class="disc-nivel nl-bach">Bachillerato</span></div>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-card-top dep-bg"><span class="disc-icon-big">🏀</span><div class="disc-name">Basquetbol</div><span class="disc-cat-badge badge-dep">⚽ Deporte</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">Deporte de cancha que desarrolla habilidades motoras avanzadas, toma de decisiones rápida y trabajo en equipo en canchas propias del campus.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Coordinación motora y agilidad</div><div class="disc-ben">Toma de decisiones bajo presión</div><div class="disc-ben">Liderazgo y colaboración</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-pri">Primaria</span><span class="disc-nivel nl-sec">Secundaria</span><span class="disc-nivel nl-bach">Bachillerato</span></div>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-card-top dep-bg"><span class="disc-icon-big">🏐</span><div class="disc-name">Voleibol</div><span class="disc-cat-badge badge-dep">⚽ Deporte</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">Deporte de equipo que combina reacción rápida, coordinación y comunicación. Desarrolla reflejos, trabajo conjunto y espíritu de competencia.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Reflejos y velocidad de reacción</div><div class="disc-ben">Coordinación mano-ojo</div><div class="disc-ben">Comunicación en equipo</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-pri">Primaria</span><span class="disc-nivel nl-sec">Secundaria</span><span class="disc-nivel nl-bach">Bachillerato</span></div>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-card-top dep-bg"><span class="disc-icon-big">🏃</span><div class="disc-name">Atletismo</div><span class="disc-cat-badge badge-dep">⚽ Deporte</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">Carreras, saltos y lanzamientos como base del desarrollo físico integral. El atletismo es el deporte que desarrolla más capacidades motoras de forma simultánea.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Velocidad, fuerza y resistencia</div><div class="disc-ben">Superación personal y metas propias</div><div class="disc-ben">Disciplina y constancia</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-pri">Primaria</span><span class="disc-nivel nl-sec">Secundaria</span></div>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-card-top dep-bg"><span class="disc-icon-big">🤸</span><div class="disc-name">Gimnasia</div><span class="disc-cat-badge badge-dep">⚽ Deporte</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">Flexibilidad, control corporal, equilibrio y confianza atlética. Base de muchos otros deportes, con grandes beneficios físicos desde temprana edad.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Flexibilidad y control del cuerpo</div><div class="disc-ben">Coordinación y equilibrio</div><div class="disc-ben">Confianza en las capacidades físicas</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-pre">Preescolar</span><span class="disc-nivel nl-pri">Primaria</span><span class="disc-nivel nl-sec">Secundaria</span></div>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-card-top dep-bg"><span class="disc-icon-big">🏊</span><div class="disc-name">Natación</div><span class="disc-cat-badge badge-dep">⚽ Deporte</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">Una de las actividades físicas más completas. Disponible en Secundaria y Bachillerato como disciplina curricular dentro del campus.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Desarrollo físico integral</div><div class="disc-ben">Fuerza muscular y resistencia</div><div class="disc-ben">Confianza y superación personal</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-sec">Secundaria</span><span class="disc-nivel nl-bach">Bachillerato</span></div>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-card-top dep-bg"><span class="disc-icon-big">♟️</span><div class="disc-name">Ajedrez</div><span class="disc-cat-badge badge-dep">⚽ Deporte mental</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">Deporte mental que desarrolla pensamiento estratégico, concentración, paciencia y análisis — habilidades que se transfieren a todas las áreas académicas.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Pensamiento estratégico y lógica</div><div class="disc-ben">Concentración y memoria</div><div class="disc-ben">Toma de decisiones y análisis</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-pre">Preescolar</span><span class="disc-nivel nl-pri">Primaria</span><span class="disc-nivel nl-sec">Secundaria</span><span class="disc-nivel nl-bach">Bachillerato</span></div>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-card-top dep-bg"><span class="disc-icon-big">🏋️</span><div class="disc-name">Gym</div><span class="disc-cat-badge badge-dep">⚽ Deporte</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">Acceso al Gimnasio Cedrus como clase curricular. Cardio y musculación guiados por personal capacitado, integrados al programa de educación física de bachillerato.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Fuerza, resistencia y condición física</div><div class="disc-ben">Hábitos saludables de ejercicio</div><div class="disc-ben">Orientación profesional incluida</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-bach">Bachillerato</span></div>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-card-top art-bg"><span class="disc-icon-big">💃</span><div class="disc-name">Baile</div><span class="disc-cat-badge badge-art">🎨 Arte</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">Diferentes estilos que combinan expresión corporal, ritmo y coordinación. Desarrolla confianza y presencia escénica desde Maternal hasta Bachillerato.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Expresión corporal y ritmo</div><div class="disc-ben">Coordinación y conciencia del cuerpo</div><div class="disc-ben">Confianza y presencia escénica</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-mat">Maternal</span><span class="disc-nivel nl-pre">Preescolar</span><span class="disc-nivel nl-pri">Primaria</span><span class="disc-nivel nl-sec">Secundaria</span><span class="disc-nivel nl-bach">Bachillerato</span></div>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-card-top art-bg"><span class="disc-icon-big">🎭</span><div class="disc-name">Folklore</div><span class="disc-cat-badge badge-art">🎨 Arte</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">La danza folklórica mexicana como vehículo de identidad cultural y orgullo nacional. Aprenden las raíces de México a través del movimiento y la música tradicional.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Identidad cultural e historia de México</div><div class="disc-ben">Expresión corporal y ritmo</div><div class="disc-ben">Presentación en escena</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-pri">Primaria</span><span class="disc-nivel nl-sec">Secundaria</span><span class="disc-nivel nl-bach">Bachillerato</span></div>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-card-top art-bg"><span class="disc-icon-big">🎵</span><div class="disc-name">Música</div><span class="disc-cat-badge badge-art">🎨 Arte</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">Desde estimulación musical en Preescolar hasta formación de conjuntos en Primaria. Desarrolla inteligencia, sensibilidad y disciplina a través del sonido.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Desarrollo auditivo y memoria musical</div><div class="disc-ben">Disciplina y práctica constante</div><div class="disc-ben">Sensibilidad artística y creatividad</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-pre">Preescolar</span><span class="disc-nivel nl-pri">Primaria</span></div>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-card-top art-bg"><span class="disc-icon-big">🎸</span><div class="disc-name">Ensamble musical</div><span class="disc-cat-badge badge-art">🎨 Arte</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">Conjunto instrumental donde los alumnos aprenden a tocar en grupo, escuchar a sus compañeros y crear música colectiva. Desarrollo musical avanzado en secundaria.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Coordinación musical en conjunto</div><div class="disc-ben">Escucha activa y sensibilidad</div><div class="disc-ben">Disciplina y memoria musical</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-sec">Secundaria</span></div>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-card-top art-bg"><span class="disc-icon-big">🎺</span><div class="disc-name">Banda versátil</div><span class="disc-cat-badge badge-art">🎨 Arte</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">Agrupación musical del instituto que combina diferentes géneros e instrumentos. Los alumnos de Bachillerato representan a Cedrus en eventos y presentaciones especiales.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Interpretación musical avanzada</div><div class="disc-ben">Trabajo en equipo artístico</div><div class="disc-ben">Representación institucional en eventos</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-bach">Bachillerato</span></div>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-card-top art-bg"><span class="disc-icon-big">🎨</span><div class="disc-name">Artes creativas</div><span class="disc-cat-badge badge-art">🎨 Arte</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">Pintura, escultura, collage y técnicas mixtas adaptadas a cada nivel. Espacio de exploración y expresión personal donde cada alumno desarrolla su propio lenguaje visual.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Expresión y comunicación visual</div><div class="disc-ben">Motricidad fina y creatividad</div><div class="disc-ben">Pensamiento divergente e imaginación</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-pre">Preescolar</span><span class="disc-nivel nl-pri">Primaria</span><span class="disc-nivel nl-sec">Secundaria</span><span class="disc-nivel nl-bach">Bachillerato</span></div>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-card-top dep-bg"><span class="disc-icon-big">⚡</span><div class="disc-name">Activación física</div><span class="disc-cat-badge badge-dep">⚽ Deporte</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">Programa de movimiento y estimulación física diseñado especialmente para Maternal. Rutinas lúdicas que desarrollan coordinación, conciencia corporal y hábitos de actividad desde los primeros años.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Estimulación y conciencia corporal</div><div class="disc-ben">Coordinación y equilibrio básico</div><div class="disc-ben">Hábitos de movimiento saludable</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-mat">Maternal</span></div>
+      </div>
+    </div>
+
+    <div class="disc-card">
+      <div class="disc-card-top cheer-bg"><span class="disc-icon-big">📣</span><div class="disc-name">Cheer Dance</div><span class="disc-cat-badge badge-cheer">🏆 Deporte · Arte</span></div>
+      <div class="disc-card-body">
+        <p class="disc-desc">Combina acrobacias, coreografías, trabajo en equipo y espíritu de grupo. Equipo representativo con participación en competencias inter-escolares.</p>
+        <div class="disc-beneficios"><div class="disc-ben">Coordinación, ritmo y fuerza física</div><div class="disc-ben">Trabajo en equipo y confianza mutua</div><div class="disc-ben">Expresión artística y presencia escénica</div><div class="disc-ben">Disciplina, puntualidad y compromiso</div></div>
+        <div class="disc-niveles"><span class="disc-nivel nl-pri">Primaria</span><span class="disc-nivel nl-sec">Secundaria</span><span class="disc-nivel nl-bach">Bachillerato</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BENEFICIOS GENERALES -->
+<section class="beneficios">
+  <div class="ben-bg"></div>
+  <div class="ben-inner">
+    <div class="ben-header">
+      <div>
+        <div class="section-eyebrow" style="color:var(--lv-mid)">¿Por qué importa?</div>
+        <h2>El deporte y el arte no son<br><em>extras</em> — son esenciales</h2>
+      </div>
+      <p>La evidencia científica es clara: los niños y jóvenes que practican actividad física y artes de forma regular tienen mejor desempeño académico, mejor salud mental y habilidades sociales más desarrolladas.</p>
+    </div>
+    <div class="ben-grid">
+      <div class="ben-card">
+        <span class="ben-icon">🧠</span>
+        <div class="ben-title">Mejor rendimiento académico</div>
+        <div class="ben-desc">La actividad física regular mejora la concentración, la memoria y el estado de ánimo. Los alumnos activos rinden más en el aula.</div>
+      </div>
+      <div class="ben-card">
+        <span class="ben-icon">🤝</span>
+        <div class="ben-title">Habilidades sociales reales</div>
+        <div class="ben-desc">El deporte en equipo y las artes grupales enseñan a colaborar, comunicarse y resolver conflictos — habilidades que no se aprenden en un salón.</div>
+      </div>
+      <div class="ben-card">
+        <span class="ben-icon">💪</span>
+        <div class="ben-title">Carácter y resiliencia</div>
+        <div class="ben-desc">Perder un partido, repetir una coreografía hasta dominarla, superar un cinturón en taekwondo. El deporte y el arte forman el carácter.</div>
+      </div>
+      <div class="ben-card">
+        <span class="ben-icon">🌟</span>
+        <div class="ben-title">Descubrimiento de talentos</div>
+        <div class="ben-desc">Muchos alumnos descubren su pasión —y a veces su vocación— en las actividades extracurriculares. Las 10 disciplinas de Cedrus amplían ese horizonte.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGROS E INSCRIPCIÓN -->
+<section class="logros" id="inscripcion">
+  <div class="logros-inner">
+    <div class="logros-content">
+      <div class="section-eyebrow">Reconocimientos</div>
+      <h2>Logros que nos<br><em>enorgullecen</em></h2>
+      <p>Nuestros equipos representativos participan activamente en competencias inter-escolares, torneos municipales y eventos culturales de Pachuca y el estado de Hidalgo.</p>
+
+      <div class="logro-item">
+        <div class="logro-icon" style="background:#FEF3C7">🏆</div>
+        <div>
+          <div class="logro-title">Torneos inter-escolares de fútbol y basquetbol</div>
+          <div class="logro-desc">Participación activa en la liga municipal de Pachuca, con equipos representativos en categorías infantil y juvenil.</div>
+        </div>
+      </div>
+      <div class="logro-item">
+        <div class="logro-icon" style="background:#F5F3FF">💃</div>
+        <div>
+          <div class="logro-title">Presentaciones de folklore en eventos culturales</div>
+          <div class="logro-desc">El grupo de folklore de Cedrus representa a la institución en festivales culturales municipales y estatales de Hidalgo.</div>
+        </div>
+      </div>
+      <div class="logro-item">
+        <div class="logro-icon" style="background:var(--lv-bg)">📣</div>
+        <div>
+          <div class="logro-title">Equipo de Cheer Dance en competencias</div>
+          <div class="logro-desc">Nuestro equipo de Cheer Dance participa en competencias regionales y ha representado al instituto con distinción.</div>
+        </div>
+      </div>
+      <div class="logro-item">
+        <div class="logro-icon" style="background:var(--verde-suave)">🥋</div>
+        <div>
+          <div class="logro-title">Cinturones y grados en taekwondo</div>
+          <div class="logro-desc">Alumnos de todos los niveles han avanzado en su proceso de grados, con varios cinturones negros entre nuestros egresados.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="inscripcion-card">
+      <h3>🎽 ¿Cómo inscribirse?</h3>
+      <p>Las actividades deportivas y artísticas están integradas al programa educativo. Algunos talleres avanzados tienen proceso de selección o cupo limitado. Contacta al área de admisiones para más información.</p>
+      <div class="inscripcion-steps">
+        <div class="ins-step">
+          <div class="ins-step-num">1</div>
+          <div class="ins-step-text">Agenda una visita al campus para conocer las instalaciones deportivas y artísticas.</div>
+        </div>
+        <div class="ins-step">
+          <div class="ins-step-num">2</div>
+          <div class="ins-step-text">Habla con el área de admisiones sobre el nivel y la actividad de interés de tu hijo.</div>
+        </div>
+        <div class="ins-step">
+          <div class="ins-step-num">3</div>
+          <div class="ins-step-text">Completa el proceso de inscripción al inicio del ciclo escolar o en las fechas de apertura de talleres.</div>
+        </div>
+        <div class="ins-step">
+          <div class="ins-step-num">4</div>
+          <div class="ins-step-text">¡Listo! Tu hijo forma parte de la comunidad deportiva y artística de Instituto Cedrus.</div>
+        </div>
+      </div>
+      <button class="btn-white" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">
+        Contactar ahora
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="galeria" id="galeria">
+  <div class="galeria-header">
+    <div>
+      <div class="section-eyebrow">Galería</div>
+      <h2 class="section-title">Deportes y artes<br><em>en acción</em></h2>
+    </div>
+  </div>
+
+  <div class="gal-tip">
+    <span>📸</span>
+    <div>Las fotos se agregarán próximamente. Para sustituir un placeholder, reemplaza el atributo <code>src="TU-FOTO.jpg"</code> en el elemento <code>&lt;img&gt;</code> correspondiente.</div>
+  </div>
+
+  <!-- GRID -->
+  <div class="gal-grid" id="galGrid">
+
+    <!-- DEP 1 — wide tall (feature) -->
+    <div class="gal-item gal-wide gal-tall" data-cat="dep">
+      <img src="fotos/futbol-01.jpg" alt="Fútbol Instituto Cedrus" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-dep"><div class="gal-ph-icon">⚽</div><div class="gal-ph-label">futbol-01.jpg</div></div>
+      <div class="gal-overlay">
+        <div class="gal-overlay-title">Fútbol — entrenamiento</div>
+        <div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--dep)"></div>Deporte</div>
+      </div>
+    </div>
+
+    <!-- DEP 2 -->
+    <div class="gal-item" data-cat="dep">
+      <img src="fotos/natacion-01.jpg" alt="Natación" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-dep"><div class="gal-ph-icon">🏊</div><div class="gal-ph-label">natacion-01.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Natación</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--dep)"></div>Deporte</div></div>
+    </div>
+
+    <!-- ART 1 -->
+    <div class="gal-item" data-cat="art">
+      <img src="fotos/folklore-01.jpg" alt="Folklore" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-art"><div class="gal-ph-icon">🎭</div><div class="gal-ph-label">folklore-01.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Folklore mexicano</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--art)"></div>Arte</div></div>
+    </div>
+
+    <!-- DEP 3 -->
+    <div class="gal-item" data-cat="dep">
+      <img src="fotos/basquetbol-01.jpg" alt="Basquetbol" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-dep"><div class="gal-ph-icon">🏀</div><div class="gal-ph-label">basquetbol-01.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Basquetbol</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--dep)"></div>Deporte</div></div>
+    </div>
+
+    <!-- CHEER 1 — wide -->
+    <div class="gal-item gal-wide" data-cat="cheer">
+      <img src="fotos/cheer-01.jpg" alt="Cheer Dance" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-cheer"><div class="gal-ph-icon">📣</div><div class="gal-ph-label">cheer-01.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Cheer Dance — presentación</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--cheer)"></div>Cheer Dance</div></div>
+    </div>
+
+    <!-- ART 2 -->
+    <div class="gal-item" data-cat="art">
+      <img src="fotos/musica-01.jpg" alt="Música" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-art"><div class="gal-ph-icon">🎵</div><div class="gal-ph-label">musica-01.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Clase de música</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--art)"></div>Arte</div></div>
+    </div>
+
+    <!-- DEP 4 -->
+    <div class="gal-item" data-cat="dep">
+      <img src="fotos/taekwondo-01.jpg" alt="Taekwondo" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-dep"><div class="gal-ph-icon">🥋</div><div class="gal-ph-label">taekwondo-01.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Taekwondo</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--dep)"></div>Deporte</div></div>
+    </div>
+
+    <!-- ART 3 -->
+    <div class="gal-item" data-cat="art">
+      <img src="fotos/pintura-01.jpg" alt="Pintura" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-art"><div class="gal-ph-icon">🎨</div><div class="gal-ph-label">pintura-01.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Taller de pintura</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--art)"></div>Arte</div></div>
+    </div>
+
+    <!-- DEP 5 — wide -->
+    <div class="gal-item gal-wide" data-cat="dep">
+      <img src="fotos/futbol-02.jpg" alt="Fútbol" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-dep"><div class="gal-ph-icon">⚽</div><div class="gal-ph-label">futbol-02.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Fútbol — partido</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--dep)"></div>Deporte</div></div>
+    </div>
+
+    <!-- CHEER 2 -->
+    <div class="gal-item" data-cat="cheer">
+      <img src="fotos/cheer-02.jpg" alt="Cheer Dance" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-cheer"><div class="gal-ph-icon">📣</div><div class="gal-ph-label">cheer-02.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Cheer Dance — ensayo</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--cheer)"></div>Cheer Dance</div></div>
+    </div>
+
+    <!-- DEP 6 -->
+    <div class="gal-item" data-cat="dep">
+      <img src="fotos/gimnasia-01.jpg" alt="Gimnasia" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-dep"><div class="gal-ph-icon">🤸</div><div class="gal-ph-label">gimnasia-01.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Gimnasia</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--dep)"></div>Deporte</div></div>
+    </div>
+
+    <!-- ART 4 -->
+    <div class="gal-item" data-cat="art">
+      <img src="fotos/folklore-02.jpg" alt="Folklore" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-art"><div class="gal-ph-icon">🎭</div><div class="gal-ph-label">folklore-02.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Folklore — presentación</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--art)"></div>Arte</div></div>
+    </div>
+
+    <!-- DEP 7 — tall -->
+    <div class="gal-item gal-tall" data-cat="dep">
+      <img src="fotos/ajedrez-01.jpg" alt="Ajedrez" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-dep"><div class="gal-ph-icon">♟️</div><div class="gal-ph-label">ajedrez-01.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Torneo de ajedrez</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--dep)"></div>Deporte mental</div></div>
+    </div>
+
+    <!-- CHEER 3 -->
+    <div class="gal-item" data-cat="cheer">
+      <img src="fotos/cheer-03.jpg" alt="Cheer Dance" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-cheer"><div class="gal-ph-icon">📣</div><div class="gal-ph-label">cheer-03.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Cheer Dance — competencia</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--cheer)"></div>Cheer Dance</div></div>
+    </div>
+
+    <!-- DEP 8 -->
+    <div class="gal-item" data-cat="dep">
+      <img src="fotos/natacion-02.jpg" alt="Natación" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-dep"><div class="gal-ph-icon">🏊</div><div class="gal-ph-label">natacion-02.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Natación — competencia</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--dep)"></div>Deporte</div></div>
+    </div>
+
+    <!-- ART 5 -->
+    <div class="gal-item" data-cat="art">
+      <img src="fotos/musica-02.jpg" alt="Música" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-art"><div class="gal-ph-icon">🎵</div><div class="gal-ph-label">musica-02.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Presentación musical</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--art)"></div>Arte</div></div>
+    </div>
+
+    <!-- DEP 9 -->
+    <div class="gal-item" data-cat="dep">
+      <img src="fotos/basquetbol-02.jpg" alt="Basquetbol" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-dep"><div class="gal-ph-icon">🏀</div><div class="gal-ph-label">basquetbol-02.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Basquetbol — partido</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--dep)"></div>Deporte</div></div>
+    </div>
+
+    <!-- DEP 10 — wide -->
+    <div class="gal-item gal-wide" data-cat="dep">
+      <img src="fotos/taekwondo-02.jpg" alt="Taekwondo" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'">
+      <div class="gal-ph ph-dep"><div class="gal-ph-icon">🥋</div><div class="gal-ph-label">taekwondo-02.jpg</div></div>
+      <div class="gal-overlay"><div class="gal-overlay-title">Taekwondo — graduación</div><div class="gal-overlay-cat"><div class="gal-overlay-cat-dot" style="background:var(--dep)"></div>Deporte</div></div>
+    </div>
+
+  </div><!-- /gal-grid -->
+</section>
+
+<!-- CONTACTO -->
+<!-- GIMNASIO CEDRUS -->
+<section class="gimnasio" id="gimnasio">
+  <div class="gimnasio-bg"></div>
+  <div class="gimnasio-inner">
+
+    <div>
+      <div class="gym-badge-wrap">
+        <span class="gym-badge gym-badge-public">🏋️ Público en general</span>
+        <span class="gym-badge gym-badge-alum">🎓 Alumnos Cedrus</span>
+      </div>
+      <div class="section-eyebrow" style="color:#4ADE80">Servicio especial</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(28px,3vw,42px);font-weight:700;line-height:1.12;color:var(--blanco);margin-bottom:16px">
+        Gimnasio Cedrus —<br><em style="font-style:italic;color:#4ADE80">abierto para todos</em>
+      </h2>
+      <p style="font-size:15px;color:rgba(253,252,248,.6);line-height:1.75;font-weight:300;margin-bottom:28px">
+        Nuestro gimnasio está disponible tanto para el público en general como para los alumnos del instituto. Equipado con área de cardio y musculación, con acceso en horarios amplios para que nadie se quede sin entrenar.
+      </p>
+
+      <div class="gym-audiencias">
+        <div class="gym-aud gym-aud-public">
+          <span class="gym-aud-icon">🏋️</span>
+          <div class="gym-aud-title">Público en general</div>
+          <div class="gym-aud-desc">Membresías disponibles para cualquier persona de la comunidad. Acceso completo a las instalaciones en los horarios establecidos.</div>
+        </div>
+        <div class="gym-aud gym-aud-alum">
+          <span class="gym-aud-icon">🎓</span>
+          <div class="gym-aud-title">Alumnos Cedrus</div>
+          <div class="gym-aud-desc">Clase curricular integrada al programa educativo. El gimnasio forma parte de la formación física integral de los estudiantes.</div>
+        </div>
+      </div>
+
+      <a href="#contacto" class="btn-primary" style="background:#16A34A">
+        Consultar membresías
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div>
+      <div style="font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(253,252,248,.4);margin-bottom:20px">Equipamiento</div>
+      <div class="gym-stats" style="margin-bottom:32px">
+        <div class="gym-stat">
+          <span class="gym-stat-icon">🚴</span>
+          <div class="gym-stat-title">Área de cardio</div>
+          <div class="gym-stat-desc">Bicicletas, caminadoras y equipos de resistencia cardiovascular.</div>
+        </div>
+        <div class="gym-stat">
+          <span class="gym-stat-icon">🏋️</span>
+          <div class="gym-stat-title">Musculación / pesas</div>
+          <div class="gym-stat-desc">Mancuernas, barras, máquinas y equipo de fuerza completo.</div>
+        </div>
+        <div class="gym-stat">
+          <span class="gym-stat-icon">🪞</span>
+          <div class="gym-stat-title">Instalaciones</div>
+          <div class="gym-stat-desc">Vestidores, casilleros y áreas de calentamiento dentro del campus.</div>
+        </div>
+        <div class="gym-stat">
+          <span class="gym-stat-icon">👥</span>
+          <div class="gym-stat-title">Orientación incluida</div>
+          <div class="gym-stat-desc">Personal capacitado para guiar tu rutina y aprovechar el equipo.</div>
+        </div>
+      </div>
+
+      <div style="font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(253,252,248,.4);margin-bottom:16px">Horarios de acceso</div>
+      <div class="gym-horarios">
+        <div class="gym-horario-item">
+          <div class="gym-horario-day">
+            <div class="gym-horario-day-dot"></div>
+            Lunes a Viernes
+          </div>
+          <div class="gym-horario-time">6:00 am — 8:00 pm</div>
+        </div>
+        <div class="gym-horario-item weekend">
+          <div class="gym-horario-day">
+            <div class="gym-horario-day-dot"></div>
+            Sábado
+          </div>
+          <div class="gym-horario-time">8:00 am — 11:00 am</div>
+        </div>
+        <div style="background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.2);border-radius:12px;padding:14px 18px;font-size:12px;color:rgba(253,252,248,.55);display:flex;align-items:flex-start;gap:8px;margin-top:4px">
+          <span style="color:#EAB308;flex-shrink:0">★</span>
+          Alumnos de Cedrus tienen acceso incluido como parte de su programa curricular en horarios de clase asignados.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="contacto-inner">
+    <div class="contacto-left">
+      <div class="section-eyebrow">¿Dudas sobre actividades?</div>
+      <h2>Hablemos sobre las disciplinas que le interesan a tu hijo</h2>
+      <p>Nuestro equipo puede orientarte sobre cupos, horarios, proceso de inscripción y qué disciplinas son las más adecuadas para la edad y el perfil de tu hijo.</p>
+      <div class="contact-items">
+        <a href="tel:7712732403" class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><div class="contact-label">Teléfono</div><div class="contact-value">771 273 2403</div></div>
+        </a>
+        <a href="mailto:vinculacion@cedrus.edu.mx" class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div><div class="contact-label">Correo</div><div class="contact-value">vinculacion@cedrus.edu.mx</div></div>
+        </a>
+        <a href="https://web.whatsapp.com/send?phone=+527716990502&text=Me%20gustaría%20saber%20más%20sobre%20las%20actividades%20deportivas%20y%20artísticas%20de%20Instituto%20Cedrus" target="_blank" class="contact-item">
+          <div class="contact-icon">💬</div>
+          <div><div class="contact-label">WhatsApp</div><div class="contact-value">771 699 0502</div></div>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="form-card">
+        <div class="form-title">Solicitar información de actividades</div>
+        <div class="form-sub">Te respondemos en menos de 24 horas</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" id="nombre" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label>Apellido</label>
+            <input type="text" id="apellido" placeholder="Tu apellido">
+          </div>
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" id="telefono" placeholder="55 1234 5678">
+          </div>
+          <div class="form-group">
+            <label>Nivel del alumno</label>
+            <select id="nivel">
+              <option value="">Selecciona...</option>
+              <option>Maternal</option><option>Preescolar</option>
+              <option>Primaria</option><option>Secundaria</option><option>Bachillerato</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Actividad de interés</label>
+            <select id="actividad">
+              <option value="">Selecciona...</option>
+              <option>Fútbol</option><option>Basquetbol</option><option>Natación</option>
+              <option>Gimnasia</option><option>Ajedrez</option><option>Taekwondo</option>
+              <option>Folklore</option><option>Música</option><option>Pintura</option>
+              <option>Cheer Dance</option><option>Varias / No sé aún</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Correo electrónico</label>
+            <input type="email" id="email" placeholder="correo@ejemplo.com">
+          </div>
+          <div class="form-group full">
+            <label>¿Alguna pregunta? (opcional)</label>
+            <textarea id="mensaje" placeholder="¿Hay cupo en el equipo de fútbol de primaria? ¿Cuándo inician las clases de natación?"></textarea>
+          </div>
+        </div>
+        <button class="btn-form" onclick="handleSubmit(this)">
+          Enviar solicitud
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <div class="form-disclaimer">Al enviar aceptas nuestro <a href="https://www.cedrus.edu.mx" target="_blank" style="color:var(--lv)">aviso de privacidad</a>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Instituto Cedrus</div>
+      <div class="footer-brand-desc">Innovación, modernidad y trascendencia. Formando líderes con raíces desde Pachuca, Hidalgo.</div>
+      <div style="margin-top:16px;display:flex;gap:10px">
+        <a href="https://www.facebook.com/InstitutoCedrus/" target="_blank" style="width:34px;height:34px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:13px;text-decoration:none" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">f</a>
+        <a href="https://www.instagram.com/instcedrus/" target="_blank" style="width:34px;height:34px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:12px;text-decoration:none" onmouseover="this.style.background='rgba(255,255,255,.15)'" onmouseout="this.style.background='rgba(255,255,255,.08)'">ig</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Niveles</div>
+      <ul class="footer-links">
+        <li><a href="cedrus-maternal.html">Maternal</a></li>
+        <li><a href="cedrus-preescolar.html">Preescolar</a></li>
+        <li><a href="cedrus-primaria.html">Primaria</a></li>
+        <li><a href="cedrus-secundaria.html">Secundaria</a></li>
+        <li><a href="cedrus-bachillerato.html">Bachillerato</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Actividades</div>
+      <ul class="footer-links">
+        <li><a href="#disciplinas">Deportes</a></li>
+        <li><a href="#disciplinas">Artes</a></li>
+        <li><a href="#gimnasio">Gimnasio Cedrus</a></li>
+        <li><a href="#inscripcion">Cómo inscribirse</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contacto</div>
+      <ul class="footer-links">
+        <li><a href="tel:7712732403">771 273 2403</a></li>
+        <li><a href="mailto:vinculacion@cedrus.edu.mx">vinculacion@cedrus.edu.mx</a></li>
+        <li style="color:rgba(253,252,248,.35);font-size:12px;line-height:1.7;margin-top:4px">Blvd. L.D. Colosio 222,<br>Arboledas de San Javier,<br>Pachuca, Hgo.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span>© 2026 Instituto Cedrus, A.C.</span>
+      <span class="footer-level-dot">Deportes y Artes</span>
+    </div>
+    <div style="display:flex;gap:18px">
+      <a href="https://www.cedrus.edu.mx" target="_blank">Aviso de privacidad</a>
+      <a href="cedrus-reglamento.html">Reglamento</a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://web.whatsapp.com/send?phone=+527716990502&text=Me%20gustaría%20saber%20más%20sobre%20las%20actividades%20de%20Instituto%20Cedrus" class="wa-float" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+  // Navbar
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+
+  // Category tabs
+  function showCat(btn, cat) {
+    document.querySelectorAll('.cat-tab').forEach(t => t.className = 'cat-tab');
+    document.querySelectorAll('.cat-panel').forEach(p => p.classList.remove('visible'));
+    btn.classList.add('active-' + cat);
+    document.getElementById('panel-' + cat).classList.add('visible');
+  }
+
+  // Form
+  function handleSubmit(btn) {
+    const nombre = document.getElementById('nombre').value;
+    const tel    = document.getElementById('telefono').value;
+    const email  = document.getElementById('email').value;
+    if (!nombre || (!tel && !email)) {
+      btn.textContent = '⚠ Completa nombre y teléfono o correo';
+      btn.style.background = '#9A3412';
+      setTimeout(() => {
+        btn.innerHTML = 'Enviar solicitud <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+        btn.style.background = 'var(--lv)';
+      }, 2500);
+      return;
+    }
+    btn.innerHTML = '✓ ¡Solicitud enviada! Te contactamos pronto';
+    btn.style.background = 'var(--lv-dark)';
+    btn.disabled = true;
+  }
+
+  // Gallery filter
+  const counts = { all:18, dep:10, art:5, cheer:3 };
+  const labels = { all:'todas las categorías', dep:'Deportes', art:'Artes', cheer:'Cheer Dance' };
+  function filterGal(btn, cat) {
+    // update buttons
+    document.querySelectorAll('.gal-filter').forEach(b => b.className = 'gal-filter');
+    btn.classList.add('f-' + cat);
+    // filter items
+    document.querySelectorAll('.gal-item').forEach(item => {
+      if (cat === 'all' || item.dataset.cat === cat) {
+        item.classList.remove('hidden');
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+    // update count
+    document.getElementById('galCount').innerHTML =
+      `<strong>${counts[cat]}</strong> fotos · Mostrando ${labels[cat]}`;
+  }
+
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }
+    });
+  }, { threshold:0.08 });
+
+  document.querySelectorAll('.disc-card,.ben-card,.logro-item,.hero-sport-card,.contact-item').forEach((el,i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(14px)';
+    el.style.transition = `opacity .45s ${i*.06}s ease, transform .45s ${i*.06}s ease`;
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
